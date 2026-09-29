@@ -10,7 +10,7 @@ pojedynczej części z profilem RO (rura okrągła). Dwa przyciski:
    długość i szerokość cięcia (cut fitting) policzone z geometrii bryły, żeby
    rysunek nie tracił informacji po skasowaniu wymiaru do osi.
 
-Stan na **2026-09-29, wydanie v0.3.2**.
+Stan na **2026-09-29, wydanie v0.3.3**.
 
 ---
 
@@ -113,7 +113,7 @@ Na rysunku zespołu (balustrada ze śrubami i płytkami) reguła kasowania dała
 ## Repozytorium
 
 - Kod: [github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover)
-- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.2**
+- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.3**
 - Pełna, szczegółowa baza wiedzy (z numerami rysunków testowych): `AGENTS.md`
   w repozytorium kodu. Wiki jest skrótem bez identyfikatorów rysunków.
 

@@ -179,3 +179,4 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.3.0 | 2026-09-28 | Reguła v6, wymiar wcięcia produkcyjny (`InsertMissing`), filtr kąta cięcia 10°, guard profilu RO |
 | v0.3.1 | 2026-09-29 | Guard `SinglePartDrawing` w kasowaniu i we wstawianiu. v0.3.0 potrafiła fałszywie kasować na rysunkach zespołów. Allowlista: `CastUnitDrawing`, `GADrawing`, `MultiDrawing` blokowane, dopóki nie zostaną zmierzone. |
 | v0.3.2 | 2026-09-29 | Rozciąganie promienia przy skosie do pełnej średnicy (potwierdzone na dwóch rysunkach), porównanie wymiarów także po kierunku pomiaru, diagnostyka po Mark nie przeładowuje otwartego rysunku. |
+| v0.3.3 | 2026-09-29 | **Poprawka błędu v0.3.2**: rozciąganie łapało też wymiar całkowitej długości rury (od punktu na osi do czubka cięcia) i zamieniłoby go na 42 mm. Teraz promień musi mierzyć w poprzek rury, a jego koniec na osi leżeć w obrębie cięcia. Gdy w widoku nie ma wzorca stylu, brany jest z innego widoku. |

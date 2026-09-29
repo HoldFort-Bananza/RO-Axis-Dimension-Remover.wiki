@@ -62,7 +62,8 @@ Wersja w `RoAxisDimensionRemover.csproj` (`<Version>`), `installer/setup.iss`
 | v0.2.4 | `true` | Prawdziwa przyczyna PUŁAPKI 5 znaleziona — patrz [PUŁAPKA 5](4-Pulapka-5) |
 | v0.3.0 | `false` | Reguła v6, wymiar wcięcia produkcyjny, filtr kąta, guard profilu RO |
 | v0.3.1 | `false` | Guard `SinglePartDrawing` w kasowaniu i wstawianiu |
-| v0.3.2 (bieżąca) | `false` | Rozciąganie promienia do średnicy, porównanie wymiarów z kierunkiem, diagnostyka nie przeładowuje otwartego rysunku |
+| v0.3.2 | `false` | Rozciąganie promienia do średnicy, porównanie wymiarów z kierunkiem, diagnostyka nie przeładowuje otwartego rysunku — **błąd: rozciąganie zjadało wymiar całkowitej długości** |
+| v0.3.3 (bieżąca) | `false` | Poprawka rozciągania (całkowita długość zostaje), styl wzorca z innego widoku |
 
 Kolejność wydania: podbić `<Version>` i `MyAppVersion` → build → commit (z
 binarkami) → PR `dev`→`release` → merge (człowiek) → tag `vX.Y.Z` na

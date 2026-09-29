@@ -35,7 +35,9 @@ skos ~37° i ~64°).
 8. **Kierunek pomiaru:** z **osi belki** (`TSM.Beam.StartPoint/EndPoint`,
    przeliczonej do widoku). Długość = rzut cięciwy na kierunek równoległy do
    osi, szerokość = na prostopadły. Wymiar nigdy nie idzie po skosie.
-9. **Styl:** kopiowany z istniejącego `StraightDimension` w tym samym widoku.
+9. **Styl:** kopiowany z istniejącego `StraightDimension` w tym samym widoku,
+   a gdy widok jest pusty (np. po skasowaniu wszystkich wymiarów do osi) —
+   z innego widoku tego rysunku (od v0.3.3).
    Kierunek odsunięcia linii wymiarowej (`side`) = `UpDirection` wzorca obrócone
    o 90° — heurystyka, nie pomiar.
 10. **Insert:** `Insert()` + `CommitChanges()`, potem **ponowny odczyt widoku**;
@@ -47,8 +49,13 @@ skos ~37° i ~64°).
     w poprzek) zostaje zastąpiony wymiarem od czubka do czubka — pełna
     średnica zamiast promienia. Prośba operatora: promień przy skosie ma
     sięgać przez całą rurę. Nowy wymiar dostaje styl, kierunek i odsunięcie
-    starego; stary jest kasowany dopiero po udanym wstawieniu. Sprawdzone na
-    dwóch rysunkach (podwójny skos i cięcie 19,9°).
+    starego; stary jest kasowany dopiero po udanym wstawieniu. Wymiar musi
+    też mierzyć **w poprzek** rury (`UpDirection` wzdłuż osi), a jego koniec
+    na osi leżeć wzdłuż osi w obrębie cięcia. Bez tych dwóch warunków (błąd
+    v0.3.2) łapał się wymiar całkowitej długości rury — od punktu
+    referencyjnego na osi do czubka cięcia — i zostałby zamieniony na 42 mm.
+    Sprawdzone na trzech rysunkach (podwójny skos, cięcie 19,9°, rura z
+    końcami 45° i 19,9°, na której długość całkowita musiała przetrwać).
 
 Rozciągnięta średnica i długość wcięcia mają **identyczne końce** (oba od
 czubka do czubka), różnią się tylko kierunkiem pomiaru. Dlatego porównanie
