@@ -8,7 +8,7 @@ konsolowym dla automatyzacji.
 | Plik | Zawartość |
 |---|---|
 | `RoAxisDimensionService.cs` | Kasowanie, zero UI. Publiczna metoda `RemoveAxisDimensions(Drawing, ViewBase, Action<string> log, bool dryRun)`. Na wejściu dwa guardy: `SinglePartDrawing` i `ViewHasRoProfile`. Potem `TouchesAxis` + filtr długości własnej. Patrz [Reguła kasowania](2-Regula-i-Algorytm). |
-| `NotchPilot.cs` | Tworzenie wymiaru wcięcia. `InsertMissing(Drawing, log, dryRun)` — używane przez przycisk. `InsertWidth`/`InsertLength` (z punktem odniesienia od istniejącego wymiaru do osi) — używane już tylko przez diagnostykę. Nazwa „Pilot” historyczna, kod jest produkcyjny od v0.3.0. Patrz [Wymiar wcięcia](9-Wymiar-Wciecia). |
+| `NotchPilot.cs` | Tworzenie wymiaru wcięcia. `InsertMissing(Drawing, log, dryRun)` — używane przez przycisk; woła `StretchRadiusToDiameter` (promień przy skosie → pełna średnica) i `InsertResolvedIfMissing` (wzorzec stylu z widoku docelowego, a gdy go nie ma — z innego widoku). `InsertWidth`/`InsertLength` (z punktem odniesienia od istniejącego wymiaru do osi) — używane już tylko przez diagnostykę. Nazwa „Pilot” historyczna, kod jest produkcyjny od v0.3.0. Patrz [Wymiar wcięcia](9-Wymiar-Wciecia). |
 | `MainForm.cs` | UI: dwa przyciski, log do okna i do pliku (`logs/` obok `.exe`). `dryRun: false` w `RunButton_Click`. Wybór widoku przez `Picker.PickPoint`, Esc → lista widoków w oknie. |
 | `Program.cs` | Punkt wejścia. Bez argumentów: GUI. Z `--diag-*`: tryb konsolowy przez `DiagRunner`. |
 | `DiagRunner.cs` | Wszystkie tryby diagnostyczne — **świadomie trwały element projektu**. `dryRun` na sztywno `true`, na zawsze. Patrz [Diagnostyka](6-Diagnostyka). |
@@ -42,6 +42,9 @@ InsertNotchButton_Click
            Model.SelectModelObject → GetSolid() → ściany cięcia (≥ 10°)
            → cięciwa długości i szerokości → widok, w którym jest płaska
            → brak takiego wymiaru? Insert() + CommitChanges() + ponowny odczyt
+              (styl z tego widoku, a gdy pusty — z innego)
+           → dla cięciwy długości: promień od czubka do osi → średnica
+              (Insert() nowego, dopiero potem Delete() starego)
 ```
 
 Przyciski są **osobne** — nie ma jednego przepływu „skasuj i od razu wstaw”.

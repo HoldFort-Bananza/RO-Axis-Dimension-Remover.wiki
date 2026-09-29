@@ -5,8 +5,9 @@ To NIE jest proceduralna formalność. Dwie kolejne wersje reguły wykrywania
 zauważył. v3 gubiło wszystkie wymiary do osi na jednym z rysunków
 testowych. v4 przeszło tę bramę TRZY razy i mimo to okazało się mieć
 poważny błąd (**PUŁAPKA 5**). v5 przeszła bramę i w pierwszym realnym użyciu
-skasowała promień rury (**PUŁAPKA 6**) — patrz
-[Historia wersji](3-Historia-Wersji).
+skasowała promień rury (**PUŁAPKA 6**). Wydana v0.3.2 przeszła testy na dwóch
+rysunkach, a na trzecim zamieniłaby wymiar całkowitej długości rury na
+`42` — patrz [Historia wersji](3-Historia-Wersji).
 
 **Brama dotyczy też TWORZENIA wymiarów** ([Wymiar wcięcia](9-Wymiar-Wciecia)),
 a nie tylko kasowania. Przy wstawianiu dry-run jest jeszcze słabszy: liczy
@@ -44,6 +45,15 @@ kandydatów do testów daje `--diag-find-candidates`. Szerzej:
 **Sprawdź też przypadki, które NIE powinny nic dać** — inny profil (blacha),
 inny typ rysunku (zespół). Guardy zakresu powstały właśnie z tego, że nikt
 wcześniej tego nie sprawdził.
+
+**Sprawdź też rysunek z wymiarem, który MA przetrwać** — podobnym do tego,
+co zmiana rusza, ale innym. Rozciąganie promienia w v0.3.2 przeszło oba testy
+na żywo, bo na żadnym z tych dwóch rysunków nie było wymiaru całkowitej
+długości od osi do czubka cięcia. Na rysunkach, które go miały, spełniał
+wszystkie warunki promienia i zostałby zamieniony na `42`. Błąd wyszedł
+dopiero przy czytaniu dry-runu kolejnego rysunku ze skanu — już po wydaniu.
+Pytanie przy wyborze rysunków testowych: „który istniejący wymiar wygląda
+dla tej reguły jak cel, a nie jest nim?”, i znaleźć rysunek, który go ma.
 
 ### 2. Operator patrzy na ŻYWY rysunek w Tekli w momencie kliknięcia
 

@@ -1,17 +1,18 @@
 # 3. Historia wersji
 
-> ⚠️ **Przeczytaj to przed zmianą reguły detekcji.** Dwie z tych wersji
-> NAPRAWDĘ skasowały dobre wymiary na żywym modelu, zanim ktoś to zauważył.
-> Bez tej listy łatwo powtórzyć te same błędy pod inną postacią.
+> ⚠️ **Przeczytaj to przed zmianą reguły detekcji.** Trzy z tych wersji
+> (v1, v2, v5) NAPRAWDĘ skasowały dobre wymiary na żywym modelu, zanim ktoś
+> to zauważył. Bez tej listy łatwo powtórzyć te same błędy pod inną postacią.
 
-Dwa rysunki testowe (identyfikowane tu opisowo, nie po numerze — patrz
+Rysunki testowe (identyfikowane tu opisowo, nie po numerze — patrz
 `README.md` w repo kodu dla wyjaśnienia konwencji):
 
 - **Rysunek A** — profil RO, jedno złącze w widoku. Prawdziwa para
   duplikat/oryginał: `24`/`12` (RÓŻNE wartości, są DWA wymiary `24`).
 - **Rysunek B** — profil RO, więcej złączy w jednym widoku ogólnym.
   Zawiera parę `21`/`21` (TA SAMA wartość) — patrz [PUŁAPKA 5](4-Pulapka-5).
-  Od 2026-09-25 już nie istnieje w modelu (część usunięta).
+  Od 2026-09-25 zniknął z modelu (część usunięta), skan z 2026-09-29 znów
+  go znalazł.
 - **Rysunek C** — profil RO, jedna ściana cięcia pod ~19,9°. Na nim wyszła
   PUŁAPKA 6 i pierwszy realny insert wymiaru wcięcia.
 - Dalsze rysunki (koniec prosty + koniec 45°, podwójny skos, rysunek zespołu

@@ -19,8 +19,8 @@ Stan na **2026-09-29, wydanie v0.3.3**.
 **`dryRun: false` w `MainForm.cs` — przycisk NAPRAWDĘ kasuje.** Aktualna
 reguła (v6) przeszła [bramę bezpieczeństwa](8-Brama-Bezpieczenstwa)
 2026-09-23. Wcześniejsze wersje v1, v2, v4 i v5 zostały przyjęte i potem
-okazały się błędne; v1, v2 i v5 udokumentowanie skasowały dobre wymiary na
-żywym modelu.
+okazały się błędne; v1, v2 i v5 (co udokumentowano) skasowały dobre wymiary
+na żywym modelu.
 
 Ograniczenia zakresu (guardy) w kodzie:
 
@@ -107,6 +107,29 @@ błędów — patrz [Historia wersji](3-Historia-Wersji).
 
 Na rysunku zespołu (balustrada ze śrubami i płytkami) reguła kasowania dała
 14 fałszywych kandydatów. Stąd guard `SinglePartDrawing` w v0.3.1.
+
+---
+
+## Znane słabe punkty
+
+Stan na v0.3.3. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
+„Znane ograniczenia”.
+
+- **Położenie wstawionych wymiarów bywa złe:** przy krawędzi albo za
+  krawędzią arkusza, linia wymiarowa na środku rury, wejście w obszar
+  sąsiedniego widoku. Kierunek odsunięcia to heurystyka, a skali i marginesu
+  szablonu nie da się odczytać z API, więc poprawia się to ręcznie w Tekli.
+- **Mała próba:** na żywo przetestowano 6 z 74 rysunków, na których skan
+  modelu znalazł kandydatów do usunięcia.
+- **Nierozwiązana zagadka z 2026-09-24:** operator odrzucił wymiar wcięcia na
+  końcu 45°, choć drugi koniec pod tym samym kątem zaakceptował. Program nie
+  ma reguły, która by to odróżniła.
+- **Wybór widoku do kasowania** wymaga kliknięcia w linię części. Klik w
+  pusty obszar widoku potrafi zawiesić program; Esc w Tekli przerywa
+  zawieszenie i pokazuje listę widoków w oknie programu.
+- **Widoku z samymi wymiarami do osi się nie klika.** Po „Usuń” zostałby
+  pusty. „Wstaw” poradzi sobie od v0.3.3 (styl z innego widoku), ale na
+  jedynym sprawdzonym rysunku wymiar wszedł wtedy w obszar sąsiedniego widoku.
 
 ---
 

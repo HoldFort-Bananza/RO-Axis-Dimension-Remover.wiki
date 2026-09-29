@@ -66,6 +66,12 @@ Model testowy ma ~19 tys. części, a licencja pozwala zapisać najwyżej 2500 �
 zamknięciu. Dla testów to wygodne (nic się nie utrwala), ale nie mylić z
 błędem programu.
 
+Model ma ~2300 rysunków, więc `--diag-find-candidates` trwa **ponad 10
+minut**. Nie uruchamiać go jako jednego polecenia z limitem czasu (np. w
+narzędziu agenta) — w tle, z wyjściem do pliku, i czytać plik po skończeniu.
+Wynik z 2026-09-29: 74 rysunki z kandydatami do usunięcia, na 22 z nich
+promień do rozciągnięcia.
+
 Przełączniki z `"[Mark]"` nie otwierają ponownie rysunku, który już jest
 aktywny (od 2026-09-29) — wcześniej `SetActiveDrawing` przeładowywał go i
 cofał niezapisane zmiany operatora. Patrz [Fakty o API Tekli](5-API-Tekli).

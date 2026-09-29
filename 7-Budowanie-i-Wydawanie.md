@@ -22,8 +22,9 @@ rzeczywistości nigdy się nie skompilowała.
 `%LOCALAPPDATA%\Programs\RoAxisDimensionRemover\` — przebudowanie projektu
 tego katalogu NIE aktualizuje. Do testowania świeżej zmiany używaj `.exe` z
 `bin\x64\Debug\net48\` albo trybu konsolowego. (Na komputerze
-deweloperskim skrót z pulpitu jest od 2026-09-23 przekierowany na
-`bin\x64\Debug\net48\` — stan lokalny, nie w repo.)
+deweloperskim skrót z pulpitu był 2026-09-23 przekierowany na
+`bin\x64\Debug\net48\`; od 2026-09-29 znowu wskazuje na zainstalowaną kopię
+v0.3.3 — stan lokalny, nie w repo.)
 
 **Zbudowany `.exe`, `.exe.config` i `.pdb` są śledzone w git** (celowo,
 wyjątki w `.gitignore`) — `setup.iss` czyta je z `bin`, żeby instalator dało

@@ -3,9 +3,9 @@
 Po skasowaniu wymiaru do osi rysunek traci informację o skosie. Przycisk
 „Wstaw wymiar wcięcia” dorysowuje w to miejsce **długość i szerokość cięcia**
 policzone z geometrii bryły. Kod: `NotchPilot.InsertMissing`. Produkcyjny od
-v0.3.0, potwierdzony wizualnie przez operatora na czterech rysunkach (jedna
+v0.3.0, potwierdzony wizualnie przez operatora na pięciu rysunkach (jedna
 ściana cięcia ~19,9°, dwie ściany 45°, koniec prosty + koniec 45°, podwójny
-skos ~37° i ~64°).
+skos ~37° i ~64°, rura z końcami 45° i 19,9°).
 
 ## Algorytm
 
@@ -95,12 +95,25 @@ rysunkach (np. `4,75°`/`44,90°`, `39,14°`/`64,69°`).
 - **„Ma ścianę cięcia” ≠ „potrzebuje wymiaru wcięcia”.** Na jednym rysunku
   operator odrzucił wymiar na końcu o tym samym kącie ~45° co zaakceptowany
   drugi koniec. Filtr kąta tego nie tłumaczy; hipotezy „jest adnotacja kąta”
-  i „typ widoku” obalone danymi; część usunięta z modelu, więc nie da się
-  zbadać dalej. Blokada rysunku zdjęta świadomie, z wiedzą o tym ryzyku.
+  i „typ widoku” obalone danymi. Część zniknęła wtedy z modelu, a skan z
+  2026-09-29 znów ją znalazł (Rysunek B z [Historii wersji](3-Historia-Wersji))
+  — od tego czasu nikt tego końca nie sprawdzał. Blokada rysunku zdjęta
+  świadomie, z wiedzą o tym ryzyku.
 - **Próg 10° to szacunek** — pomiędzy zmierzonymi ~4,8° (pomiń) a ~19,9°
   (wstaw). Doprecyzować, gdyby trafiło się złącze bliżej granicy.
-- **Wymiar może wyjść za krawędź arkusza.** Skali widoku i marginesu szablonu
-  `.lay` nie da się odczytać z API — poprawka ręczna w Tekli. Zbadane i
-  porzucone.
+- **Położenie wstawionego wymiaru bywa złe.** Zaobserwowane: długość przy
+  krawędzi albo za krawędzią arkusza, linia szerokości na środku rury,
+  długość wchodząca w obszar sąsiedniego widoku. Kierunek odsunięcia (`side`)
+  to heurystyka, a skali widoku i marginesu szablonu `.lay` nie da się
+  odczytać z API — poprawka ręczna w Tekli. Operator za każdym razem ocenił
+  to jako „do przyjęcia”. Wykrywanie wyjścia za arkusz zbadane i porzucone.
+- **Pusty widok po „Usuń”.** Widok, w którym były tylko wymiary do osi (na
+  rurze z końcami 45° i 19,9° dolny widok miał tylko `21` i `8`, oba z
+  głębią Z, więc słusznie kasowane), po „Usuń” zostaje bez żadnego wymiaru.
+  Do v0.3.2 „Wstaw” nie miał wtedy skąd wziąć stylu i wstrzymywał się —
+  koniec zostawał bez opisu. Od v0.3.3 styl bierze z innego widoku tego
+  rysunku (`InsertResolvedIfMissing`), ale wymiar postawiony stylem obcego
+  widoku może wejść w sąsiednią ramkę. **Zasada operatora: takiego widoku
+  się nie klika** — „Usuń” działa tylko na widoku wskazanym kliknięciem.
 - **Przyciski są osobne.** Jeden przepływ „skasuj i od razu wstaw” nie jest
   zrobiony — nikt jeszcze o to nie poprosił.
