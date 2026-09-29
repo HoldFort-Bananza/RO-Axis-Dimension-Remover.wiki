@@ -11,7 +11,7 @@ zmienić z linii poleceń), albo tylko czyta.
 |---|---|
 | `--diag-active` | Reguła kasowania (dry-run) na aktywnym rysunku, **wszystkie widoki** |
 | `--diag-mark "[Mark]"` | To samo, ale otwiera rysunek po Mark (`SetActiveDrawing(d, true)` — na ekranie) |
-| `--diag-find-candidates` | Bez argumentu. Skanuje CAŁY model bez otwierania rysunków, loguje rysunki z choć jednym kandydatem do usunięcia. Woła prawdziwą `RemoveAxisDimensions`, więc respektuje oba guardy |
+| `--diag-find-candidates` | Bez argumentu. Skanuje CAŁY model bez otwierania rysunków, loguje rysunki z choć jednym kandydatem do usunięcia. Woła prawdziwą `RemoveAxisDimensions`, więc respektuje oba guardy. Dla trafień liczy też braki wymiaru wcięcia i promienie do rozciągnięcia. **Trwa ponad 10 minut** — uruchamiać w tle z wyjściem do pliku |
 | `--diag-notch-fill-dryrun "[Mark]"` | `NotchPilot.InsertMissing` w dry-run — dokładnie to, co zrobiłby przycisk „Wstaw” |
 | `--diag-notch-insert-dryrun "[Mark]"` | Starsza metoda: `InsertWidth`/`InsertLength` dla każdego wymiaru do osi. Druga, niezależna weryfikacja tych samych liczb |
 | `--diag-notch-raw "[Mark]"` | Wszystkie ściany cięcia w każdym widoku, obie cięciwy z pełnym `X;Y;Z`, flaga `płaska(Z≈0)`, profil części. Bez filtra płaskości |

@@ -178,3 +178,4 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.1.0 – v0.2.4 | wcześniej | Reguły v1–v4, `dryRun` przełączany w trakcie diagnozy PUŁAPKI 5 — patrz [Budowanie i wydawanie](7-Budowanie-i-Wydawanie) |
 | v0.3.0 | 2026-09-28 | Reguła v6, wymiar wcięcia produkcyjny (`InsertMissing`), filtr kąta cięcia 10°, guard profilu RO |
 | v0.3.1 | 2026-09-29 | Guard `SinglePartDrawing` w kasowaniu i we wstawianiu. v0.3.0 potrafiła fałszywie kasować na rysunkach zespołów. Allowlista: `CastUnitDrawing`, `GADrawing`, `MultiDrawing` blokowane, dopóki nie zostaną zmierzone. |
+| v0.3.2 | 2026-09-29 | Rozciąganie promienia przy skosie do pełnej średnicy (potwierdzone na dwóch rysunkach), porównanie wymiarów także po kierunku pomiaru, diagnostyka po Mark nie przeładowuje otwartego rysunku. |

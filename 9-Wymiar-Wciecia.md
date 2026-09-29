@@ -48,7 +48,7 @@ skos ~37° i ~64°).
     średnica zamiast promienia. Prośba operatora: promień przy skosie ma
     sięgać przez całą rurę. Nowy wymiar dostaje styl, kierunek i odsunięcie
     starego; stary jest kasowany dopiero po udanym wstawieniu. Sprawdzone na
-    jednym rysunku.
+    dwóch rysunkach (podwójny skos i cięcie 19,9°).
 
 Rozciągnięta średnica i długość wcięcia mają **identyczne końce** (oba od
 czubka do czubka), różnią się tylko kierunkiem pomiaru. Dlatego porównanie
