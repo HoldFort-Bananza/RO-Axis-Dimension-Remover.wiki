@@ -67,5 +67,5 @@ na żywo, patrz [Fakty o API Tekli](5-API-Tekli)).
 
 ## Wynik
 
-`Result { ViewsChecked, RemovedCount }` — liczony tak samo w dry-run i na
-żywo. Różnica tylko w tym, czy `Delete()` i `CommitChanges()` się wykonują.
+`RemoveAxisDimensions` zwraca liczbę kandydatów (`int`) — liczoną tak samo
+w dry-run i na żywo. Różnica tylko w tym, czy `Delete()` i `CommitChanges()` się wykonują.

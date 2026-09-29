@@ -23,7 +23,18 @@ zmienić z linii poleceń), albo tylko czyta.
 | `--diag-view-bounds "[Mark]"` | Rozmiar arkusza/widoku, bounding box, długości wektorów układu (research „czy wymiar wychodzi poza arkusz” — porzucony) |
 
 Log leci na `stdout` (`> plik.txt 2>&1`). Uwaga: przy przekierowaniu polskie
-znaki mogą wyjść jako `?`/krzaczki — to kodowanie konsoli, nie błąd danych.
+znaki mogą wyjść jako `?`/krzaczki — to kodowanie konsoli (cp1250), nie błąd
+danych. Czytać przez `iconv -c -f cp1250 -t utf-8` — **bez `-c` iconv urywa
+wyjście** na znaku spoza cp1250 (`≈` w `--diag-notch-raw`).
+
+Diagnostyka liczy geometrię tym samym kodem co przyciski (`NotchPilot`), więc
+jej wynik to dokładnie to, co zrobiłby program — nie osobna kopia.
+
+**Porównanie dwóch buildów** (np. po refaktorze bez zmiany reguł): zbudować
+wersję sprzed zmian do osobnego katalogu (`dotnet build -c Debug
+-p:Platform=x64 -o <katalog>`), puścić te same tryby na obu dla kilku rysunków
+i porównać **surowe bajty** wyjścia (`diff`), nie przefiltrowane przez iconv.
+Tak sprawdzony refaktor z 2026-09-29: wszystkie tryby identyczne.
 
 `--diag-active`/`--diag-mark` idą po WSZYSTKICH widokach (Picker wymaga
 GUI) — inaczej niż przycisk, który działa na jednym widoku.

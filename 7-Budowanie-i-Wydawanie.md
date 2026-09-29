@@ -51,6 +51,11 @@ Wersja w `RoAxisDimensionRemover.csproj` (`<Version>`), `installer/setup.iss`
 (`MyAppVersion`) i tag na GitHubie **muszą się zgadzać** —
 `UpdateCheck.cs` porównuje assembly version z tagiem najnowszego release.
 
+**Podgląd paska „nowsza wersja” bez wydawania:** zbudować kopię z udawaną
+niską wersją do osobnego katalogu — `dotnet build -c Debug -p:Platform=x64
+-p:Version=0.0.1 -o <tmp>` — i uruchomić ją (potrzebny internet). `.csproj`
+ani `bin/` w repo się nie zmieniają.
+
 ### Historia wydań
 
 | Wersja | `dryRun` | Uwagi |
