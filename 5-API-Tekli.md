@@ -62,6 +62,28 @@ sukces. Ponadto reużycie tego samego uchwytu `Drawing` po `CommitChanges()`
 dawało błędne `drawing.Mark` — między operacjami odświeżać przez
 `GetActiveDrawing()`.
 
+### `Modify()` po przesunięciu punktu wymiaru nic nie zmienia
+
+Zmierzone 2026-09-29: `StartPoint`/`EndPoint` ustawione na nowy punkt,
+`Modify()` i `CommitChanges()` zwróciły `true`, ponowny odczyt **w tym samym
+procesie** pokazał nowy punkt — a niezależny odczyt w osobnym procesie stary.
+Zmiana punktów = nowy `Insert()` + `Delete()` starego. **Odczyt w tym samym
+procesie nie jest dowodem** — nową operację zapisu weryfikować osobnym
+procesem (`--diag-dimension-style`).
+
+### Łańcuch wymiarów nie zawsze kasuje się kaskadowo
+
+Na innym rysunku skasowanie jednego elementu `StraightDimensionSet` zabrało
+sąsiedni wymiar; 2026-09-29 skasowanie 7 wymiarów z łańcuchów 2–4 elementów
+zostawiło pozostałe elementy nietknięte (łańcuchy malały 4→3→2). Mechanizm
+kaskady nieustalony — po kasowaniu zawsze patrzeć, co zostało.
+
+### `SetActiveDrawing` na już otwartym rysunku go przeładowuje
+
+I gubi niezapisane zmiany (zmierzone 2026-09-29: diagnostyka po Mark cofnęła
+7 skasowanych chwilę wcześniej wymiarów). `DiagRunner.OpenUnlessActive`
+bierze otwarty rysunek o tym samym Mark tak, jak jest.
+
 ## Profil RO
 
 ### Lokalny punkt referencyjny (X=0) leży DOKŁADNIE na osi rury

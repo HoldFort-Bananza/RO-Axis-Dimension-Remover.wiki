@@ -65,3 +65,7 @@ Model testowy ma ~19 tys. części, a licencja pozwala zapisać najwyżej 2500 �
 **zapis modelu się nie udaje**, więc zmiany na rysunkach znikają po
 zamknięciu. Dla testów to wygodne (nic się nie utrwala), ale nie mylić z
 błędem programu.
+
+Przełączniki z `"[Mark]"` nie otwierają ponownie rysunku, który już jest
+aktywny (od 2026-09-29) — wcześniej `SetActiveDrawing` przeładowywał go i
+cofał niezapisane zmiany operatora. Patrz [Fakty o API Tekli](5-API-Tekli).

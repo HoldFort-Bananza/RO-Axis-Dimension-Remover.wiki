@@ -39,7 +39,20 @@ skos ~37° i ~64°).
    Kierunek odsunięcia linii wymiarowej (`side`) = `UpDirection` wzorca obrócone
    o 90° — heurystyka, nie pomiar.
 10. **Insert:** `Insert()` + `CommitChanges()`, potem **ponowny odczyt widoku**;
-    sukces logowany dopiero, gdy wymiar faktycznie tam jest.
+    sukces logowany dopiero, gdy wymiar faktycznie tam jest. „Już jest”
+    porównuje końce **i kierunek pomiaru** (`UpDirection`) — patrz niżej.
+11. **Promień → średnica** (od 2026-09-29, `StretchRadiusToDiameter`): w
+    widoku, gdzie cięciwa długości jest płaska, płaski wymiar od czubka
+    cięcia (koniec cięciwy, tolerancja 0,01 mm) do osi rury (połowa średnicy
+    w poprzek) zostaje zastąpiony wymiarem od czubka do czubka — pełna
+    średnica zamiast promienia. Prośba operatora: promień przy skosie ma
+    sięgać przez całą rurę. Nowy wymiar dostaje styl, kierunek i odsunięcie
+    starego; stary jest kasowany dopiero po udanym wstawieniu. Sprawdzone na
+    jednym rysunku.
+
+Rozciągnięta średnica i długość wcięcia mają **identyczne końce** (oba od
+czubka do czubka), różnią się tylko kierunkiem pomiaru. Dlatego porównanie
+„już jest” uwzględnia `UpDirection` — inaczej jedna udawałaby drugą.
 
 ## Dlaczego tak, a nie prościej
 
