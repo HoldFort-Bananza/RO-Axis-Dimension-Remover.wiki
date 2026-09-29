@@ -1,121 +1,71 @@
-# 2. Reguła i algorytm (v4)
+# 2. Reguła kasowania (v6)
 
-> 🛑 **STRONA NIEAKTUALNA (stan na 2026-09-29).** Opisuje regułę v4, która
-> już nie istnieje w kodzie. Aktualnie (v0.3.1): reguła v6 kasuje KAŻDY
-> wymiar dotykający osi z realną głębią Z w wybranym widoku, tylko na
-> rysunkach `SinglePartDrawing` i tylko w widokach z częścią o profilu RO;
-> brakujący wymiar wcięcia wstawia `NotchPilot.InsertMissing`. Pełny,
-> aktualny opis: `AGENTS.md` w repozytorium kodu.
+Cała logika w `RoAxisDimensionService.RemoveAxisDimensions`. Działa na
+**jednym widoku** wskazanym przez operatora i kasuje **każdy** wymiar
+spełniający regułę — bez grupowania i bez wyboru „który zostaje”.
 
-Cała logika jest w jednej metodzie:
-`RoAxisDimensionService.RemoveRedundantAxisDimensions`. Pięć kroków, każdy
-ze stałą, która ma udokumentowane pochodzenie (pomiar, nie wyczucie).
+Dlaczego wszystkie: w miejsce wymiaru do osi wchodzi osobny
+[wymiar wcięcia](9-Wymiar-Wciecia). Skoro znikają wszystkie, nie ma decyzji
+„duplikat czy nie”, na której wyłożyły się v2–v4
+([PUŁAPKA 5](4-Pulapka-5)). Stara logika grupowania (`GroupByProximity`,
+`MinPointDistance`) została usunięta z kodu.
 
-> ⚠️ **v4 przeszło bramę bezpieczeństwa i mimo to okazało się mieć poważny
-> błąd — patrz [PUŁAPKA 5](4-Pulapka-5).** Ten opis dokumentuje, co reguła
-> RÓB, nie że jest poprawna.
+## Krok 0 — guardy zakresu
 
-## Krok 1 — `TouchesAxis`: czy wymiar w ogóle dotyka osi
-
-```csharp
-private static bool TouchesAxis(StraightDimension sd)
-{
-    bool yDiffers = Math.Abs(sd.StartPoint.Y - sd.EndPoint.Y) > CoordDiffersToleranceMm;
-    bool zDiffers = Math.Abs(sd.StartPoint.Z - sd.EndPoint.Z) > CoordDiffersToleranceMm;
-
-    if (yDiffers && (NearZero(sd.StartPoint.Y) || NearZero(sd.EndPoint.Y))) return true;
-    if (zDiffers && (NearZero(sd.StartPoint.Z) || NearZero(sd.EndPoint.Z))) return true;
-    return false;
-}
-```
-
-Sprawdzana jest **tylko** współrzędna, która się RÓŻNI między `StartPoint` i
-`EndPoint` (Y albo Z) — nie obie na sztywno. Inaczej wymiar leżący płasko w
-widoku (dla którego jedna współrzędna jest 0 dla OBU końców, bo widok jest
-2D, nie dlatego że to oś) fałszywie łapałby się jako "na osi". To dokładnie
-błąd v1 — patrz [Historia wersji](3-Historia-Wersji).
-
-Stałe:
-
-| Stała | Wartość | Pochodzenie |
+| Guard | Warunek przepuszczenia | Dlaczego |
 |---|---|---|
-| `AxisToleranceMm` | 0.5 mm | mm na papierze. Promień profilu RO nigdy nie schodzi blisko zera, więc ten margines bezpiecznie odróżnia "dokładnie na osi" od "na powierzchni" nawet dla najcieńszych rur. |
-| `CoordDiffersToleranceMm` | 0.01 mm | Próg, powyżej którego współrzędna MIĘDZY końcami uznajemy za "różną". |
+| Typ rysunku | `drawing is SinglePartDrawing` | Na rysunku zespołu balustrady (śruby M16, płytki) reguła dała 14 fałszywych kandydatów — geometria detali śrubowych, nie skos rury. Reguła była projektowana tylko na rysunkach pojedynczej części. Allowlista: `CastUnitDrawing`, `GADrawing`, `MultiDrawing` nie były mierzone, więc są blokowane. |
+| Profil | W widoku jest część, której `Profile.ProfileString` zaczyna się na `"RO"` | Skan całego modelu (2285 rysunków) znalazł setki trafień na blachach, dźwigarach i kątownikach — `TouchesAxis` to czysta geometria i nic nie sprawdzało profilu. Na blasze z rozstawem otworów program „znalazł” 4 zwykłe wymiary rozstawu. |
 
-## Krok 2 — filtr długości własnej (dodany w v4)
+Brak połączenia z `Model` przy sprawdzaniu profilu = nic nie kasuj (nigdy
+„zgaduj, że to RO”).
 
-```csharp
-double ownLength = PointDistance(sd.StartPoint, sd.EndPoint);
-if (ownLength > SameJointDistanceMm) { /* pomiń jako kandydata */ }
-```
+## Krok 1 — `TouchesAxis`
 
-Wymiar dotykający osi, ale dłuższy niż `SameJointDistanceMm` między własnym
-`StartPoint` a `EndPoint`, jest wykluczany z kandydatów — dwuznaczność
-oś/powierzchnia dotyczy z definicji tylko krótkiego, lokalnego wymiaru przy
-złączu, nie całkowitej długości profilu (której lokalny punkt startowy leży
-na osi z definicji układu współrzędnych rury, nie przez przypadek). Bez tego
-filtra wymiar całkowitej długości myli się z prawdziwymi kandydatami do
-kasowania — dokładnie błąd v3, zdiagnozowany dopiero w v4.
+Wymiar „dotyka osi” tylko jeśli **oba** warunki:
 
-## Krok 3 — `GroupByProximity`: grupowanie po złączu, nie po widoku
+1. **Realna głębia:** współrzędna `Z` różni się między `StartPoint` a
+   `EndPoint` (o więcej niż `CoordDiffersToleranceMm`). Płaski wymiar
+   (`Z` stałe) to zwykła geometria widoku 2D — promień, pozycja — nie
+   artefakt skosu. To poprawka v6 (PUŁAPKA 6, patrz
+   [Historia wersji](3-Historia-Wersji)).
+2. **Zero na zmieniającej się współrzędnej:** `Y` różni się między końcami
+   i któryś koniec ma `Y ≈ 0`, albo któryś koniec ma `Z ≈ 0`.
 
-Single-linkage clustering: dwa wymiary trafiają do tej samej grupy, jeśli
-KTÓRYKOLWIEK z ich punktów końcowych leży bliżej niż `SameJointDistanceMm`
-od punktu drugiego wymiaru (`MinPointDistance` sprawdza wszystkie 4
-kombinacje Start/End).
-
-Grupowanie po **bliskości geometrycznej**, nie po przynależności do widoku —
-jeden widok może zawierać kilka niepowiązanych złączy RO. Grupowanie po
-całym widoku było błędem v2.
-
-| Stała | Wartość | Pochodzenie |
-|---|---|---|
-| `SameJointDistanceMm` | 300 mm | Jednostki modelu (mm), NIE mm na papierze. Szacunek: dwa punkty tego samego złącza RO leżą w odległości rzędu promienia profilu (dziesiątki mm), a osobne złącza na jednym rysunku balustrady dzieli zwykle metr i więcej. 300 mm to margines bezpieczeństwa między tymi skalami — **do zweryfikowania na kolejnych rysunkach z wieloma złączami w jednym widoku.** |
-
-## Krok 4 — w każdym klastrze zostaje największa wartość
-
-```csharp
-var keep = cluster.OrderByDescending(c => c.Value).First();
-```
-
-Porównanie jest po **wyświetlanej wartości** (`Dimension.Value`, przez
-`GetDisplayedValue`), NIE po surowym geometrycznym dystansie
-`StartPoint`↔`EndPoint`. Te dwie liczby to różne rzeczy — `Value` to rzut
-rozpiętości na kierunek pomiaru wymiaru, nie odległość euklidesowa. Patrz
-[Fakty o API Tekli](5-API-Tekli).
-
-**To właśnie ten krok ma błąd opisany w [PUŁAPKA 5](4-Pulapka-5):** "ta sama
-wartość + bliskość geometryczna" nie implikuje duplikatu, jeśli oba wymiary
-mierzą w PROSTOPADŁYCH kierunkach.
-
-## Krok 5 — klaster z jednym kandydatem nie jest ruszany
-
-```csharp
-if (cluster.Count < 2) { continue; } // pojedyncze złącze - nie duplikat
-```
-
-To jedyny sposób opisania danego miejsca — nie duplikat.
-
-## Diagram decyzji (za widok)
+Przykład z żywego rysunku (ta sama para, którą v5 kasowała obie):
 
 ```
-dla każdego StraightDimension w widoku:
-    TouchesAxis? ──nie──▶ pomiń (zwykły wymiar do powierzchni)
-       │tak
-       ▼
-    własna długość > 300mm? ──tak──▶ pomiń (to wymiar całkowitej długości)
-       │nie
-       ▼
-    dodaj do kandydatów
-
-kandydatów < 2? ──tak──▶ koniec dla tego widoku (nic do zrobienia)
-   │nie
-   ▼
-GroupByProximity (próg 300mm, single-linkage)
-
-dla każdego klastra:
-    rozmiar < 2? ──tak──▶ pomiń (jedyny wymiar do tego złącza)
-       │nie
-       ▼
-    zostaw wymiar o największej Value, skasuj resztę   ← BŁĄD: nie sprawdza kierunku pomiaru
+"21 mm": Start=(0;-21,20;0) End=(7,68;0;0)       Z=0 na obu końcach → płaski promień, ZOSTAJE
+"8 mm":  Start=(0;-21,20;0) End=(7,68;0;21,20)   Z 0 → 21,2       → artefakt skosu, KASOWANY
 ```
+
+**Znana granica (niezmierzona):** gdyby skos leżał tak, że artefakt wychodzi
+płaski w `Z` (cała rozpiętość w `Y`), reguła by go nie złapała. Nie
+zaobserwowane na żadnym dotąd sprawdzonym złączu.
+
+## Krok 2 — filtr długości własnej
+
+Wymiar dotykający osi, ale dłuższy niż `SameJointDistanceMm` między własnymi
+końcami, jest pomijany. Dwuznaczność oś/powierzchnia dotyczy tylko krótkiego,
+lokalnego wymiaru przy złączu — nie całkowitej długości profilu (której punkt
+startowy leży na osi z definicji).
+
+## Krok 3 — kasowanie
+
+Każdy pozostały kandydat: `Delete()` (albo tylko log w dry-run), na końcu
+`drawing.CommitChanges()`. Log pokazuje też `DimensionSet` kandydata — Tekla
+potrafi skasować cały łańcuch wymiarów razem z jednym elementem (zaobserwowane
+na żywo, patrz [Fakty o API Tekli](5-API-Tekli)).
+
+## Stałe
+
+| Stała | Wartość | Jednostki | Pochodzenie |
+|---|---|---|---|
+| `AxisToleranceMm` | 0,5 | mm | Promień profilu RO nigdy nie schodzi blisko zera, więc margines odróżnia „na osi” od „na powierzchni” nawet dla najcieńszych rur. |
+| `CoordDiffersToleranceMm` | 0,01 | mm | Próg „współrzędna się różni”. Bez niego płaski wymiar (jedna współrzędna 0 na obu końcach, bo widok 2D) łapał się jako „na osi” — błąd v1. |
+| `SameJointDistanceMm` | 300 | mm modelu | **Szacunek, nie pomiar**: punkty jednego złącza dzielą dziesiątki mm, osobne złącza na balustradzie zwykle metr i więcej. Do weryfikacji na kolejnych rysunkach. |
+
+## Wynik
+
+`Result { ViewsChecked, RemovedCount }` — liczony tak samo w dry-run i na
+żywo. Różnica tylko w tym, czy `Delete()` i `CommitChanges()` się wykonują.

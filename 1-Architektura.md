@@ -1,66 +1,57 @@
 # 1. Architektura
 
-Kopiuje wzorzec z siostrzanego projektu w tym samym katalogu nadrzędnym
-(`Radius Dimension Mover`) — jedna klasa logiki bez wiedzy o UI, cienki
-formularz, punkt wejścia z trybem konsolowym dla automatyzacji.
+Klasy logiki bez wiedzy o UI, cienki formularz, punkt wejścia z trybem
+konsolowym dla automatyzacji.
 
 ## Pliki
 
 | Plik | Zawartość |
 |---|---|
-| `RoAxisDimensionService.cs` | Cała logika wykrywania i kasowania, zero UI. Jedna publiczna metoda: `RemoveRedundantAxisDimensions(Drawing, Action<string> log, bool dryRun)`. |
-| `MainForm.cs` | UI: jeden przycisk (`RunButton_Click`), log do okna i do pliku. `dryRun: true` na sztywno — patrz [Brama bezpieczeństwa](8-Brama-Bezpieczenstwa). |
-| `Program.cs` | Punkt wejścia. Bez argumentów: GUI. Z `--diag-active` albo `--diag-mark "[Mark]"`: tryb konsolowy przez `DiagRunner`. |
-| `DiagRunner.cs` | Headless runner dry-run — **świadomie trwały element projektu**, nie tymczasowe rusztowanie. `dryRun` na sztywno `true`, na zawsze, niezależnie od stanu `MainForm.cs`. |
-| `UpdateCheck.cs` | Sprawdza w tle przy starcie, czy na GitHubie jest nowsza wersja (cisza przy braku internetu/błędzie). Wzorzec 1:1 z `Radius Dimension Mover`. |
-| `TeklaWindowFocus.cs` | Po realnym usunięciu przełącza fokus Windows na główne okno Tekla Structures (Win32 `SetForegroundWindow` — Open API nie ma metody do tego), żeby Ctrl+Z od razu trafił tam, gdzie ma. |
-| `installer/setup.iss`, `fetch-dependencies.ps1`, `TeklaEULA.txt` | Instalator Inno Setup — nie dołącza bibliotek Tekla (zabrania EULA Trimble), dociąga je z NuGet po instalacji na komputerze użytkownika. |
+| `RoAxisDimensionService.cs` | Kasowanie, zero UI. Publiczna metoda `RemoveAxisDimensions(Drawing, ViewBase, Action<string> log, bool dryRun)`. Na wejściu dwa guardy: `SinglePartDrawing` i `ViewHasRoProfile`. Potem `TouchesAxis` + filtr długości własnej. Patrz [Reguła kasowania](2-Regula-i-Algorytm). |
+| `NotchPilot.cs` | Tworzenie wymiaru wcięcia. `InsertMissing(Drawing, log, dryRun)` — używane przez przycisk. `InsertWidth`/`InsertLength` (z punktem odniesienia od istniejącego wymiaru do osi) — używane już tylko przez diagnostykę. Nazwa „Pilot” historyczna, kod jest produkcyjny od v0.3.0. Patrz [Wymiar wcięcia](9-Wymiar-Wciecia). |
+| `MainForm.cs` | UI: dwa przyciski, log do okna i do pliku (`logs/` obok `.exe`). `dryRun: false` w `RunButton_Click`. Wybór widoku przez `Picker.PickPoint`, Esc → lista widoków w oknie. |
+| `Program.cs` | Punkt wejścia. Bez argumentów: GUI. Z `--diag-*`: tryb konsolowy przez `DiagRunner`. |
+| `DiagRunner.cs` | Wszystkie tryby diagnostyczne — **świadomie trwały element projektu**. `dryRun` na sztywno `true`, na zawsze. Patrz [Diagnostyka](6-Diagnostyka). |
+| `UpdateCheck.cs` | Sprawdza w tle przy starcie, czy na GitHubie jest nowsza wersja (cisza przy braku internetu/błędzie). |
+| `TeklaWindowFocus.cs` | Po realnym usunięciu przełącza fokus Windows na okno Tekli (Win32 `SetForegroundWindow`), żeby Ctrl+Z trafił tam, gdzie ma. **Nie wołać przed startem Pickera** — pogłębiało zawieszanie się `PickPoint`. |
+| `installer/setup.iss`, `fetch-dependencies.ps1`, `TeklaEULA.txt` | Instalator Inno Setup — nie dołącza bibliotek Tekli (EULA Trimble), dociąga je z NuGet po instalacji. |
 
-`Inspector.cs` (tymczasowy skaner kandydatów RO po całym modelu, użyty
-jednorazowo do znalezienia drugiego rysunku testowego) **usunięty po v0.2.0**
-— patrz git historia, jeśli trzeba znaleźć kolejnego kandydata na innym
-modelu.
-
-## Przepływ sterowania — ścieżka GUI
+## Przepływ — przycisk „Usuń wymiary do osi”
 
 ```
-Program.Main (bez argumentów)
-  → Application.Run(new MainForm())
-    → RunButton_Click
-      → new DrawingHandler(); GetConnectionStatus()
-      → dh.GetActiveDrawing()
-      → RoAxisDimensionService.RemoveRedundantAxisDimensions(drawing, Log, dryRun: true)
-      → TeklaWindowFocus.BringToFront(Log)
+RunButton_Click
+  → DrawingHandler.GetConnectionStatus(); GetActiveDrawing()
+  → Picker.PickPoint (klik w widok w Tekli)
+      Esc w Tekli → PickerInterruptedException → PickViewFromList (lista w oknie)
+  → RoAxisDimensionService.RemoveAxisDimensions(drawing, view, Log, dryRun: false)
+      ├─ drawing nie jest SinglePartDrawing → log, koniec
+      ├─ widok bez części RO → log, koniec
+      └─ dla każdego StraightDimension: TouchesAxis && długość ≤ 300 mm → Delete()
+     → drawing.CommitChanges()
+  → TeklaWindowFocus.BringToFront (tylko gdy !dryRun)
 ```
 
-## Przepływ sterowania — ścieżka konsolowa (diagnostyka)
+## Przepływ — przycisk „Wstaw wymiar wcięcia”
 
 ```
-Program.Main --diag-active
-  → DiagRunner.RunOnActiveDrawing()
-    → new DrawingHandler(); GetConnectionStatus()
-    → dh.GetActiveDrawing()
-    → RunOn(drawing, Console.WriteLine)
-      → RoAxisDimensionService.RemoveRedundantAxisDimensions(drawing, log, dryRun: true)  ← ZAWSZE true
-
-Program.Main --diag-mark "[Mark]"
-  → DiagRunner.RunOnMark(mark)
-    → dh.GetDrawings() → szuka po Mark
-    → dh.SetActiveDrawing(d, true)   ← otwiera na ekranie (showDrawing=true)
-    → RunOn(d, Console.WriteLine)
+InsertNotchButton_Click
+  → GetActiveDrawing()
+  → NotchPilot.InsertMissing(drawing, Log)
+      ├─ drawing nie jest SinglePartDrawing → log, koniec
+      └─ dla każdej unikalnej części (po ModelIdentifier):
+           Model.SelectModelObject → GetSolid() → ściany cięcia (≥ 10°)
+           → cięciwa długości i szerokości → widok, w którym jest płaska
+           → brak takiego wymiaru? Insert() + CommitChanges() + ponowny odczyt
 ```
 
-Obie ścieżki konsolowe **nigdy** nie kasują — `dryRun: true` jest przekazane
-na sztywno w `DiagRunner.RunOn`, bez opcji z linii poleceń, żeby to zmienić.
-To jedyny sposób, żeby automatyzacja (w tym Claude Code i inne narzędzia AI)
-mogła sprawdzić regułę bez klikania w przycisk `MainForm` — GUI Tekli nie da
-się sterować z zewnątrz, a `MainForm` nie ma trybu wsadowego.
+Przyciski są **osobne** — nie ma jednego przepływu „skasuj i od razu wstaw”.
+`InsertMissing` nie zależy od tego, czy wymiar do osi jeszcze istnieje, więc
+kolejność kliknięć nie ma znaczenia.
 
-## Wynik operacji
+## Tryb konsolowy
 
-`RemoveRedundantAxisDimensions` zwraca `Result { ViewsChecked, RemovedCount }`.
-`RemovedCount` liczy się tak samo w dry-run jak i w realnym uruchomieniu —
-różnica jest tylko w tym, czy `StraightDimension.Delete()` faktycznie się
-wykonuje i czy `drawing.CommitChanges()` jest wywoływane na końcu. Zobacz
-[Regula i algorytm](2-Regula-i-Algorytm) po pełny opis, co dokładnie się
-liczy jako "do usunięcia".
+`Program.Main --diag-…` → odpowiednia metoda `DiagRunner`. Każda ścieżka
+albo woła produkcyjny kod z `dryRun: true`, albo tylko czyta. Automatyzacja
+(w tym agent AI) nie klika w `MainForm` — to jedyny sposób, żeby sprawdzić
+regułę bez człowieka przy przycisku. Lista przełączników:
+[Diagnostyka](6-Diagnostyka).

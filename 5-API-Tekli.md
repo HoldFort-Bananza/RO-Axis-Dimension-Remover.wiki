@@ -1,16 +1,17 @@
 # 5. Fakty o API Tekli
 
-Specyficzne dla wymiarów rysunkowych i profilu RO w tym projekcie —
-uzupełnienie do ogólnych pułapek Tekla Open API współnych dla wszystkich
-projektów w tym katalogu (jednostki, `TSAppConfigPatcherTask`,
-`TransactionManager`, `SetActiveDrawing`, ramki rysunku, `GetAdvancedOption`
-— te są udokumentowane w nadrzędnym `CLAUDE.md` obok kodu, nie tutaj).
+Specyficzne dla wymiarów rysunkowych, widoków, brył i profilu RO — zmierzone
+w tym projekcie. Ogólne pułapki Tekla Open API (jednostki,
+`TSAppConfigPatcherTask`, `TransactionManager`, `SetActiveDrawing`, ramka
+rysunku, `GetAdvancedOption`) są w nadrzędnym `AGENTS.md` obok kodu.
 
-## `Dimension.Value` to kolekcja, nie liczba
+## Wymiary
 
-Trzeba iterować i szukać pierwszego elementu z właściwością `Value`
-dającą się sparsować jako liczba (obsługa mieszanego formatowania tekstu
-wymiaru). Zmierzone na żywym rysunku przez zrzut refleksją.
+### `Dimension.Value` to kolekcja, nie liczba
+
+Trzeba iterować i szukać pierwszego elementu z właściwością `Value` dającą
+się sparsować jako liczba (mieszane formatowanie tekstu wymiaru). Zmierzone
+zrzutem refleksją.
 
 ```csharp
 private static double? GetDisplayedValue(StraightDimension sd)
@@ -28,83 +29,92 @@ private static double? GetDisplayedValue(StraightDimension sd)
 }
 ```
 
-Jeśli żaden element kolekcji nie da się sparsować, funkcja zwraca `null` i
-wywołujący kod **pomija ten wymiar** zamiast zgadywać — patrz
-`RemoveRedundantAxisDimensions`, komunikat "UWAGA: wymiar dotyka osi, ale
-nie udało się odczytać wyświetlanej wartości".
+### Wyświetlana wartość to rzut, nie odległość
 
-## `Dimension.Value` to rzut, nie odległość euklidesowa
+`StraightDimension` pokazuje RZUT rozpiętości `StartPoint`→`EndPoint` na
+kierunek prostopadły do `UpDirection`, nie odległość euklidesową.
+„Krótszy”/„większy” zawsze po wyświetlanej wartości, nigdy po surowej
+geometrii. Przy wstawianiu to się zemściło dwa razy: wymiar ukośnej cięciwy z
+cudzym `UpDirection` pokazał `42` zamiast `59,96`, a wymiar z kierunkiem
+liczonym z samej cięciwy wyszedł po skosie (w tym biurze wymiar jest zawsze
+równoległy albo prostopadły do części). Rozwiązanie w
+[Wymiar wcięcia](9-Wymiar-Wciecia).
 
-Wyświetlana wartość to RZUT rozpiętości `StartPoint`→`EndPoint` na kierunek
-pomiaru wymiaru — nie sama odległość 3D między tymi punktami. Dwa wymiary
-mogą mieć identyczną rozpiętość `StartPoint`↔`EndPoint`, a różną wyświetlaną
-wartość (bo mierzą pod różnym kątem), albo — jak w
-[PUŁAPKA 5](4-Pulapka-5) — identyczną wyświetlaną wartość mimo mierzenia w
-zupełnie różnych, prostopadłych kierunkach. **"Krótszy"/"większy" zawsze
-znaczy po `Value`, nigdy po surowej geometrii.**
+### `StartPoint`/`EndPoint` — mm modelu w LOKALNYM układzie widoku
 
-## Dla rury okrągłej lokalny punkt referencyjny (X=0) leży DOKŁADNIE na osi
+Nie mm na papierze i nie globalne współrzędne modelu. Punkty bryły
+(`Solid`/`Face`/`Loop`) SĄ w globalnych współrzędnych (duże liczby, np.
+`-164387,4`). Przejście: `View.DisplayCoordinateSystem` (niżej).
 
-To NIE jest awaria ani niejednoznaczność API — to definicja układu
-współrzędnych profilu. Każdy wymiar odnoszący się do tego punktu (typowo:
-wymiar całkowitej długości profilu) będzie "dotykał osi" wg prostego testu
-współrzędnych (patrz `TouchesAxis` w
-[Reguła i algorytm](2-Regula-i-Algorytm)), mimo że jest całkowicie poprawny
-i nie ma nic wspólnego z niejednoznacznością oś/powierzchnia przy skosie.
-To źródło błędu v3/v4-próba-1 — patrz [Historia wersji](3-Historia-Wersji).
+### `StraightDimensionSet` — kaskadowe usunięcie POTWIERDZONE na żywo
 
-## `StraightDimension.StartPoint`/`EndPoint` są w jednostkach modelu
+Tekla grupuje wymiary w łańcuchy (`sd.GetDimensionSet()`). Skasowanie wymiaru
+do osi zabrało na żywym rysunku wcześniej wstawiony wymiar długości wcięcia w
+tym samym widoku, choć kod o to nie prosił. Stąd `InsertMissing` nie zależy
+od istnienia wymiaru do osi — po prostu uzupełnia brak. `DescribeDimensionSet`
+loguje przynależność kandydata (tylko odczyt).
 
-Nie mm na papierze — zgodne z ogólną pułapką jednostek (nadrzędny
-`CLAUDE.md`), ale warto pamiętać przy debugowaniu tego konkretnego serwisu,
-bo `Value` (mm na papierze) i współrzędne (mm modelu) żyją w tym samym
-wywołaniu obok siebie i łatwo je pomylić przy czytaniu logu `[diag]`.
+### `Insert()` + `CommitChanges()` = `true` nie znaczy, że wymiar istnieje
 
-## `StraightDimensionSet` — ryzyko kaskadowego usunięcia
+Zmierzone: oba zwróciły `true`, a niezależny odczyt w osobnym procesie nie
+znalazł wymiaru. Kod po insercie czyta widok ponownie i dopiero wtedy loguje
+sukces. Ponadto reużycie tego samego uchwytu `Drawing` po `CommitChanges()`
+dawało błędne `drawing.Mark` — między operacjami odświeżać przez
+`GetActiveDrawing()`.
 
-Tekla grupuje pojedyncze `StraightDimension` w `StraightDimensionSet`
-("łańcuch" — wspólna linia wymiarowa z wieloma odcinkami).
-`sd.GetDimensionSet()` mówi, do jakiego zestawu należy dany wymiar. Jeśli
-kandydat do usunięcia jest w TYM SAMYM zestawie co wymiar, który ma zostać,
-`.Delete()` na jednym elemencie może teoretycznie kaskadowo ruszyć resztę
-zestawu w Tekli, mimo że kod prosi o usunięcie tylko jednego konkretnego
-obiektu.
+## Profil RO
 
-`DescribeDimensionSet` (w `RoAxisDimensionService.cs`) czyta tę informację
-do logu `[diag]` — **czysto do odczytu, nie wywołuje niczego, co modyfikuje
-rysunek**:
+### Lokalny punkt referencyjny (X=0) leży DOKŁADNIE na osi rury
 
-```csharp
-private static string DescribeDimensionSet(StraightDimension sd)
-{
-    try
-    {
-        var set = sd.GetDimensionSet();
-        if (set == null) return "DimensionSet=brak (samodzielny wymiar)";
-        int count = 0;
-        var members = set.GetObjects();
-        while (members.MoveNext()) count++;
-        return $"DimensionSet={set.GetType().Name} elementów={count}";
-    }
-    catch (Exception ex)
-    {
-        return $"DimensionSet=błąd odczytu ({ex.GetType().Name}: {ex.Message})";
-    }
-}
-```
+Definicja układu profilu, nie awaria. Każdy wymiar od tego punktu (całkowita
+długość, promień) „dotyka osi” w prostym teście współrzędnych — źródło
+większości błędów reguły (v3, v4-próba-1, PUŁAPKA 6).
 
-Dodane specyficznie do diagnozy [PUŁAPKA 5](4-Pulapka-5), na wypadek gdyby
-kaskadowe usunięcie tłumaczyło zgłoszenie operatora "usuwa jeden poziomy,
-jeden pionowy" — na razie nie jest to potwierdzona przyczyna (najbardziej
-prawdopodobne wyjaśnienie to błąd w samej regule wykrywania, nie efekt
-uboczny `Delete()`), ale log zostaje jako dodatkowy sygnał przy dalszej
-diagnozie.
+### Profil: `Profile.ProfileString` zaczyna się na `"RO"`
 
-## `UpDirection` — niedokończony trop
+Np. `"RO42.4*3.2"`. Rysunkowy `Part` nie ma profilu — przez
+`Model.SelectModelObject(part.ModelIdentifier)`.
 
-Refleksja nad `Tekla.Structures.Drawing.dll` wskazała na istnienie
-właściwości `UpDirection`, prawdopodobnie związanej z orientacją/kierunkiem
-pomiaru wymiaru. **Dokładny typ i miejsce w hierarchii klas (czy to na
-`DimensionBase`, na atrybutach wymiaru, czy gdzie indziej) nie zostały
-jeszcze ustalone** — to pierwszy krok naprawy [PUŁAPKA 5](4-Pulapka-5), nie
-gotowy fakt do wykorzystania.
+## Bryła
+
+- **`Face`/`Loop`/`FaceEnumerator`/`LoopEnumerator` są w namespace
+  `Tekla.Structures.Solid`** (assembly `Tekla.Structures`), nie w
+  `Tekla.Structures.Model`, mimo że `GetFaceEnumerator()` jest na
+  `Model.Solid`.
+- **Rura jest pusta w środku → ściana cięcia to pierścień z DWIEMA pętlami.**
+  Nie zlewać wierzchołków obu pętli — zewnętrzna to ta o większym rozstawie
+  własnych wierzchołków. Zlanie dawało bezsensowne dystanse.
+- Krótki kawałek rury przycięty na obu końcach ma ~26 ścian: 24 segmenty
+  ścianki walca, proste przycięcie (normalna dokładnie osiowa) i ściana cięcia
+  złącza (normalna zgodna z kątem z adnotacji rysunku, np. `19,9°`).
+
+## Widoki
+
+- **`CoordinateSystem` nie ma metody transformacji.** `View.DisplayCoordinateSystem`
+  służy do przeliczenia punktów modelu na widok, ale trzeba liczyć ręcznie:
+  `p - Origin`, potem iloczyny skalarne z `AxisX`, `AxisY`,
+  `AxisX.Cross(AxisY)`. Dla kierunku (wektora) bez odejmowania `Origin`.
+- **Jeden widok może pokazywać OBA końce złącza** — lokalna oś X biegnie
+  wzdłuż całej belki. Ograniczenie wyszukiwania „do widoku wymiaru” nie usuwa
+  dwuznaczności.
+- **`View.Name` bywa puste** — widoki porównywać po `View.Origin` z tolerancją.
+- **`View.Width`/`Height` = bounding box zawartości.** Ramka widoku rośnie z
+  zawartością, więc nie da się z niej sprawdzić, czy nowy wymiar wyjdzie poza
+  arkusz. Wektory `View`/`DisplayCoordinateSystem` są znormalizowane (długość
+  1,0) — nie niosą skali; `View` nie ma właściwości skali. Temat porzucony.
+- **`ViewBase.GetAllObjects()` działa na `ViewBase`** — `DetailView`/
+  `SectionView` nie są `View`; rzutować w dół tylko gdy trzeba (np. `.Name`).
+- **Typ rysunku:** `SinglePartDrawing` (rysunek „Einzelteil”) vs
+  `AssemblyDrawing` (zespół) — zwykłe `is`.
+
+## `Picker`
+
+- **`Picker.PickPoint` potrafi zawiesić proces w nieskończoność** przy kliku
+  w miejsce widoku bez geometrii w tolerancji (dla rur bez kreskowania spora
+  część widoku jest „martwa”). Zmierzone dwukrotnie. Jedyne wyjście: Esc w
+  Tekli → `PickerInterruptedException`. Wymuszanie fokusu na Tekli przed
+  pickerem pogłębiało problem.
+- `Picker` ma prywatny konstruktor — instancja tylko przez
+  `DrawingHandler.GetPicker()`.
+- `Picker.PickerTypes`: `OnePoint`, `TwoPoints`, `ThreePoints`, `NPoints`,
+  `Points`, `OneObject`, `NObjects` — brak trybu „zaznacz obszarem”.

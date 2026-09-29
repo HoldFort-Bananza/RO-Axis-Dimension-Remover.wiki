@@ -18,11 +18,17 @@ się nie uda (`MSB3027`/`MSB3021`, zablokowany plik).
 zostawia stary `.exe` — łatwo przetestować "poprawkę", która w
 rzeczywistości nigdy się nie skompilowała.
 
-**Zainstalowana kopia to nie zbudowana.** Skrót z pulpitu celuje w
-`%LOCALAPPDATA%\Programs\RoAxisDimensionRemover\` (zainstalowany przez
-Inno Setup) — przebudowanie projektu tego katalogu NIE aktualizuje. Do
-testowania świeżej zmiany używaj `.exe` z `bin\x64\Debug\net48\` albo
-trybu konsolowego (`--diag-active`/`--diag-mark`), nie skrótu z pulpitu.
+**Zainstalowana kopia to nie zbudowana.** Instalator kładzie program w
+`%LOCALAPPDATA%\Programs\RoAxisDimensionRemover\` — przebudowanie projektu
+tego katalogu NIE aktualizuje. Do testowania świeżej zmiany używaj `.exe` z
+`bin\x64\Debug\net48\` albo trybu konsolowego. (Na komputerze
+deweloperskim skrót z pulpitu jest od 2026-09-23 przekierowany na
+`bin\x64\Debug\net48\` — stan lokalny, nie w repo.)
+
+**Zbudowany `.exe`, `.exe.config` i `.pdb` są śledzone w git** (celowo,
+wyjątki w `.gitignore`) — `setup.iss` czyta je z `bin`, żeby instalator dało
+się zbudować na świeżym klonie. Przy wydaniu commitować świeży build razem z
+podbiciem wersji.
 
 ## Instalator
 
@@ -53,7 +59,14 @@ Wersja w `RoAxisDimensionRemover.csproj` (`<Version>`), `installer/setup.iss`
 | v0.2.1 | `false` | Dodał `TeklaWindowFocus`. **Tu operator pierwszy raz zgłosił błąd** |
 | v0.2.2 | `true` | Bezpieczny rollback |
 | v0.2.3 | `false` | Po BŁĘDNYM zamknięciu PUŁAPKI 5 trzema "czystymi" testami, które w rzeczywistości niczego nie udowodniły — patrz [Historia wersji](3-Historia-Wersji) |
-| v0.2.4 (bieżąca) | `true` | Prawdziwa przyczyna PUŁAPKI 5 znaleziona — patrz [PUŁAPKA 5](4-Pulapka-5) |
+| v0.2.4 | `true` | Prawdziwa przyczyna PUŁAPKI 5 znaleziona — patrz [PUŁAPKA 5](4-Pulapka-5) |
+| v0.3.0 | `false` | Reguła v6, wymiar wcięcia produkcyjny, filtr kąta, guard profilu RO |
+| v0.3.1 (bieżąca) | `false` | Guard `SinglePartDrawing` w kasowaniu i wstawianiu |
+
+Kolejność wydania: podbić `<Version>` i `MyAppVersion` → build → commit (z
+binarkami) → PR `dev`→`release` → merge (człowiek) → tag `vX.Y.Z` na
+`release` → `ISCC.exe installer\setup.iss` → release na GitHubie z
+instalatorem (człowiek — `gh release create` blokuje klasyfikator auto mode).
 
 **Wniosek: sama flaga pre-release na GitHubie NIE jest wiarygodnym sygnałem
 bezpieczeństwa w tym repo.** v0.2.1 i v0.2.3 były pełnymi wydaniami z błędną
@@ -62,8 +75,8 @@ faktycznie korzystasz.
 
 ## Gałęzie
 
-- **`dev`** — domyślny branch repo, rozwojowy/WIP. `dryRun: true` jest tu
-  dozwolony i oczekiwany, dopóki reguła nie przejdzie
+- **`dev`** — domyślny branch repo, rozwojowy/WIP. Przy zmianie reguły
+  `dryRun` wraca tu na `true`, dopóki nowa reguła nie przejdzie
   [bramy bezpieczeństwa](8-Brama-Bezpieczenstwa).
 - **`release`** — ma trzymać tylko kod potwierdzony jako bezpieczny.
 

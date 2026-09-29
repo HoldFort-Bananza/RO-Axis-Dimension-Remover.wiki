@@ -4,8 +4,17 @@ To NIE jest proceduralna formalność. Dwie kolejne wersje reguły wykrywania
 (v1, v2) NAPRAWDĘ skasowały dobre wymiary na żywym modelu, zanim ktoś to
 zauważył. v3 gubiło wszystkie wymiary do osi na jednym z rysunków
 testowych. v4 przeszło tę bramę TRZY razy i mimo to okazało się mieć
-poważny błąd (**PUŁAPKA 5**) — patrz [Historia wersji](3-Historia-Wersji) i
-[PUŁAPKA 5](4-Pulapka-5) po pełny kontekst.
+poważny błąd (**PUŁAPKA 5**). v5 przeszła bramę i w pierwszym realnym użyciu
+skasowała promień rury (**PUŁAPKA 6**) — patrz
+[Historia wersji](3-Historia-Wersji).
+
+**Brama dotyczy też TWORZENIA wymiarów** ([Wymiar wcięcia](9-Wymiar-Wciecia)),
+a nie tylko kasowania. Przy wstawianiu dry-run jest jeszcze słabszy: liczy
+geometrię, ale nie widzi, co Tekla zrobi po `Insert()` — trzy błędy
+(fałszywy sukces, wymiar po skosie, wymiary w złych widokach) wyszły dopiero
+po realnym insercie i obejrzeniu rysunku. Pytanie do operatora przy
+wstawianiu: „czy to wygląda poprawnie, nic się nie nakłada, nic nie wychodzi
+poza ramkę?”.
 
 **Każda KOLEJNA zmiana reguły wykrywania w tym projekcie musi przejść przez
 tę samą bramę od nowa — nie dziedziczy zaufania z poprzedniego przejścia,
@@ -27,9 +36,14 @@ potwierdzenie dotyczyło ramki pytania, nie geometrii rysunku.
 
 ### 1. Dry-run na WSZYSTKICH znanych rysunkach testowych
 
-`RoAxisDimensionRemover.exe --diag-mark "[Mark]"` dla każdego rysunku
-testowego (patrz [Historia wersji](3-Historia-Wersji) po listę) — w pełni
-bezpieczne, nigdy nie kasuje. Zbierz log `[diag]` dla każdego.
+`--diag-mark "[Mark]"` (kasowanie) albo `--diag-notch-fill-dryrun "[Mark]"`
+(wstawianie) dla każdego rysunku testowego — w pełni bezpieczne. Nowych
+kandydatów do testów daje `--diag-find-candidates`. Szerzej:
+[Diagnostyka](6-Diagnostyka).
+
+**Sprawdź też przypadki, które NIE powinny nic dać** — inny profil (blacha),
+inny typ rysunku (zespół). Guardy zakresu powstały właśnie z tego, że nikt
+wcześniej tego nie sprawdził.
 
 ### 2. Operator patrzy na ŻYWY rysunek w Tekli w momencie kliknięcia
 
@@ -75,7 +89,7 @@ konkretnie na TO pytanie.
 
 ## Ścieżka, która NIGDY nie dostaje realnego kasowania
 
-Tryb konsolowy (`DiagRunner.cs`, `--diag-active`/`--diag-mark`) ma `dryRun`
+Tryb konsolowy (`DiagRunner.cs`, wszystkie `--diag-*`) ma `dryRun`
 na sztywno `true`, **na zawsze**, niezależnie od tego, jak dobrze
 zweryfikowana jest reguła i niezależnie od stanu `MainForm.cs`. To ścieżka
 wywoływana bez człowieka przy przycisku — automatyzacją, agentem AI. Jeśli

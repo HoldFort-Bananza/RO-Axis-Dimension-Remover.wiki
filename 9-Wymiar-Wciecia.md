@@ -1,0 +1,86 @@
+# 9. Wymiar wcięcia (cut fitting)
+
+Po skasowaniu wymiaru do osi rysunek traci informację o skosie. Przycisk
+„Wstaw wymiar wcięcia” dorysowuje w to miejsce **długość i szerokość cięcia**
+policzone z geometrii bryły. Kod: `NotchPilot.InsertMissing`. Produkcyjny od
+v0.3.0, potwierdzony wizualnie przez operatora na czterech rysunkach (jedna
+ściana cięcia ~19,9°, dwie ściany 45°, koniec prosty + koniec 45°, podwójny
+skos ~37° i ~64°).
+
+## Algorytm
+
+1. **Guard:** tylko `SinglePartDrawing` (v0.3.1). Na zespole metoda
+   przeszłaby po wszystkich częściach — nikt nie potwierdził, że biuro chce
+   wymiarów wcięcia na zespołach.
+2. **Części:** każda unikalna część rysunku (po `ModelIdentifier` — ta sama
+   część bywa w kilku widokach) → `Model.SelectModelObject` → `TSM.Part` →
+   `GetSolid()`.
+3. **Ściana cięcia:** ściana z więcej niż jedną pętlą (rura → pierścień) i
+   normalną nierównoległą do osi belki. Z pętli bierze się tylko zewnętrzną
+   (większy rozstaw własnych wierzchołków).
+4. **Filtr kąta:** kąt cięcia = `acos(najkrótsza / najdłuższa cięciwa)`.
+   Ściana poniżej `MinCutAngleDegrees = 10°` jest pomijana w całości —
+   praktycznie proste zakończenie rury.
+5. **Cięciwy:** dla każdej pary wierzchołków zewnętrznej pętli środek cięciwy
+   i jego odległość od centroidu. Pary „przez środek” (najmniejszy offset, z
+   tolerancją): najdłuższa = długość cięcia, najkrótsza = szerokość. Odporne
+   na kolejność wierzchołków.
+6. **Wybór widoku:** każdą cięciwę przelicza się do układu KAŻDEGO widoku
+   (`View.DisplayCoordinateSystem`, ręczna transformacja — patrz
+   [Fakty o API Tekli](5-API-Tekli)). Wymiar wstawia się w tym jednym
+   widoku, w którym cięciwa wychodzi **płasko** (`Z ≈ 0`). Więcej niż jeden
+   płaski widok = niejednoznaczne, program się wstrzymuje.
+7. **Już jest?** `HasSameDimension` — jeśli taki wymiar istnieje, nic
+   (normalny, częsty przypadek). Nie wstawia duplikatów.
+8. **Kierunek pomiaru:** z **osi belki** (`TSM.Beam.StartPoint/EndPoint`,
+   przeliczonej do widoku). Długość = rzut cięciwy na kierunek równoległy do
+   osi, szerokość = na prostopadły. Wymiar nigdy nie idzie po skosie.
+9. **Styl:** kopiowany z istniejącego `StraightDimension` w tym samym widoku.
+   Kierunek odsunięcia linii wymiarowej (`side`) = `UpDirection` wzorca obrócone
+   o 90° — heurystyka, nie pomiar.
+10. **Insert:** `Insert()` + `CommitChanges()`, potem **ponowny odczyt widoku**;
+    sukces logowany dopiero, gdy wymiar faktycznie tam jest.
+
+## Dlaczego tak, a nie prościej
+
+- **Niezależne od wymiaru do osi.** Pierwsza wersja szukała punktu odniesienia
+  po istniejącym wymiarze do osi. Po kaskadowym skasowaniu łańcucha wymiarów
+  nie było od czego zacząć. `InsertMissing` idzie prosto po geometrii — działa
+  tak samo na świeżym rysunku, po częściowym wstawieniu i po kasowaniu.
+- **Szerokość i długość mogą trafić do RÓŻNYCH widoków.** W danym widoku
+  płaska jest zawsze tylko jedna z dwóch cięciw danej ściany — krótki kierunek
+  owalu „ucieka w głąb kartki” w widoku, który pokazuje długi płasko, i
+  odwrotnie. Operator zaakceptował to wprost: jeden wymiar nie może być
+  rozdzielony między ramki, ale długość i szerokość tego samego końca mogą być
+  w różnych — byle nic się nie nakładało i nie wychodziło poza ramkę.
+- **Filtr płaskości jest konieczny.** Wymiar z niepłaskiej cięciwy pokazuje
+  `0,00 mm` (rzut na kierunek pomiaru wychodzi zerowy).
+- **Pod dokładnie 45° długość i szerokość wychodzą równe** (rzut przekątnej
+  na oba kierunki). Operator potwierdził to jako poprawne.
+
+## Weryfikacja liczb
+
+Niezależna trygonometria zgadza się z pomiarem z bryły:
+
+| Kąt cięcia | Średnica | `średnica / cos(kąt)` | Zmierzona długość |
+|---|---|---|---|
+| 19,9° | 42,4 mm | 45,10 mm | 45,09 mm |
+| 45° | 42,4 mm | 59,96 mm | 59,96 mm |
+
+Kąty liczone z geometrii zgadzają się z własnymi adnotacjami kąta Tekli na
+rysunkach (np. `4,75°`/`44,90°`, `39,14°`/`64,69°`).
+
+## Znane ograniczenia (świadomie zaakceptowane)
+
+- **„Ma ścianę cięcia” ≠ „potrzebuje wymiaru wcięcia”.** Na jednym rysunku
+  operator odrzucił wymiar na końcu o tym samym kącie ~45° co zaakceptowany
+  drugi koniec. Filtr kąta tego nie tłumaczy; hipotezy „jest adnotacja kąta”
+  i „typ widoku” obalone danymi; część usunięta z modelu, więc nie da się
+  zbadać dalej. Blokada rysunku zdjęta świadomie, z wiedzą o tym ryzyku.
+- **Próg 10° to szacunek** — pomiędzy zmierzonymi ~4,8° (pomiń) a ~19,9°
+  (wstaw). Doprecyzować, gdyby trafiło się złącze bliżej granicy.
+- **Wymiar może wyjść za krawędź arkusza.** Skali widoku i marginesu szablonu
+  `.lay` nie da się odczytać z API — poprawka ręczna w Tekli. Zbadane i
+  porzucone.
+- **Przyciski są osobne.** Jeden przepływ „skasuj i od razu wstaw” nie jest
+  zrobiony — nikt jeszcze o to nie poprosił.

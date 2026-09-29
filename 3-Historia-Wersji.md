@@ -11,6 +11,11 @@ Dwa rysunki testowe (identyfikowane tu opisowo, nie po numerze — patrz
   duplikat/oryginał: `24`/`12` (RÓŻNE wartości, są DWA wymiary `24`).
 - **Rysunek B** — profil RO, więcej złączy w jednym widoku ogólnym.
   Zawiera parę `21`/`21` (TA SAMA wartość) — patrz [PUŁAPKA 5](4-Pulapka-5).
+  Od 2026-09-25 już nie istnieje w modelu (część usunięta).
+- **Rysunek C** — profil RO, jedna ściana cięcia pod ~19,9°. Na nim wyszła
+  PUŁAPKA 6 i pierwszy realny insert wymiaru wcięcia.
+- Dalsze rysunki (koniec prosty + koniec 45°, podwójny skos, rysunek zespołu
+  balustrady, blacha) — opisane tam, gdzie się pojawiają.
 
 ## v1 — fałszywe trafienie na współrzędnej
 
@@ -93,8 +98,54 @@ patrząc na rzeczywisty rysunek (nie tylko dry-run + log). `dryRun` w
 
 Potwierdzało tylko, że "usuwa jeden z pary o tej samej wartości" — nie
 sprawdzało, czy para na Rysunku B jest w ogóle duplikatem. **Nie jest:** to
-dwa PROSTOPADŁE wymiary tego samego skosu 45°, nie duplikat. Pełna diagnoza:
-[PUŁAPKA 5](4-Pulapka-5).
+para „promień (płaski) + artefakt skosu (z głębią Z)”, nie duplikat. Pełna
+diagnoza: [PUŁAPKA 5](4-Pulapka-5) (mechanizm doprecyzowany przy PUŁAPCE 6,
+niżej).
+
+## v5 — kasuj wszystko, bez dedupu (2026-09-23)
+
+**Zmiana podejścia, nie łatka:** zamiast decydować, który wymiar z pary jest
+duplikatem, v5 kasuje KAŻDY wymiar dotykający osi w wybranym widoku.
+Docelowo w to miejsce wchodzi [wymiar wcięcia](9-Wymiar-Wciecia), więc pytanie
+„duplikat czy nie” znika. Grupowanie po bliskości usunięte z kodu. Przeszła
+bramę: na Rysunku C dry-run znalazł `8 mm` i `21 mm`, operator zgodził się na
+realne kasowanie.
+
+## v5 → PUŁAPKA 6: promień rury kasowany
+
+Zaraz po bramie operator zgłosił: program skasował `21 mm` — **wymiar
+promienia rury, potrzebny na budowie** („skąd oni będą wiedzieć, jakiej
+średnicy ma być rura”). To zwykły, płaski wymiar 2D, który tylko przypadkiem
+ma `Y = 0` na jednym końcu (punkt referencyjny rury leży na osi).
+
+```
+"21 mm": Start=(0;-21,20;0) End=(7,68;0;0)      Z=0 na OBU końcach (płaski)
+"8 mm":  Start=(0;-21,20;0) End=(7,68;0;21,20)  Z zmienia się 0 → 21,2
+```
+
+Na Rysunku B ten sam wzorzec powtarza się na obu końcach — para `21`/`21`
+to nie „dwa prostopadłe pomiary skosu”, jak sądzono przy PUŁAPCE 5, tylko
+promień + artefakt.
+
+## v6 — wymóg realnej głębi Z (aktualna)
+
+`TouchesAxis` wymaga najpierw, żeby `Z` różniło się między końcami wymiaru;
+dopiero wtedy sprawdza zero. Płaskie wymiary są wykluczone od razu.
+Brama przeszła drugi raz tego samego dnia: dry-run na obu końcach Rysunku B
+dał po jednym kandydacie, `21 mm` zachowany, operator na pytanie „czy rysunek
+nadal opisuje wszystko?” odpowiedział „tak”. Szczegóły:
+[Reguła kasowania](2-Regula-i-Algorytm).
+
+## Guardy zakresu (2026-09-25 i 2026-09-29)
+
+- **Profil RO:** skan całego modelu pokazał setki trafień na blachach,
+  dźwigarach, kątownikach — nic nie sprawdzało profilu. Na blasze z
+  rozstawem otworów program „znalazł” 4 potrzebne wymiary. Guard
+  `ViewHasRoProfile`: po nim ta sama blacha daje 0 kandydatów, Rysunek C
+  dalej 1.
+- **Rysunek pojedynczej części:** na rysunku zespołu balustrady (śruby M16,
+  płytki) 14 kandydatów, wszystkie fałszywe (geometria detali śrubowych).
+  Guard `SinglePartDrawing` — w kasowaniu i we wstawianiu.
 
 ## Dlaczego trzy "czyste" testy tego nie złapały
 
@@ -120,9 +171,10 @@ procedurę, która z tej lekcji wynika.
 Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 [Fakty o API Tekli](5-API-Tekli).
 
-## Wydania po v0.2.4 (skrót — szczegóły w `AGENTS.md` repozytorium kodu)
+## Wydania
 
 | Wydanie | Data | Zmiana |
 |---|---|---|
-| v0.3.0 | 2026-09-28 | Reguła v6 (wymóg realnej głębi Z — PUŁAPKA 6), wymiar wcięcia produkcyjny (`InsertMissing`), filtr kąta cięcia 10°, guard: kasowanie tylko w widokach z profilem RO. |
-| v0.3.1 | 2026-09-29 | Guard `SinglePartDrawing` w kasowaniu i we wstawianiu wymiaru wcięcia. v0.3.0 potrafiła fałszywie kasować na rysunkach zespołów (14 fałszywych kandydatów na zespole balustrady ze śrubami i płytkami). Allowlista: inne typy rysunków (`CastUnitDrawing`, `GADrawing`, `MultiDrawing`) są blokowane, dopóki nie zostaną zmierzone. |
+| v0.1.0 – v0.2.4 | wcześniej | Reguły v1–v4, `dryRun` przełączany w trakcie diagnozy PUŁAPKI 5 — patrz [Budowanie i wydawanie](7-Budowanie-i-Wydawanie) |
+| v0.3.0 | 2026-09-28 | Reguła v6, wymiar wcięcia produkcyjny (`InsertMissing`), filtr kąta cięcia 10°, guard profilu RO |
+| v0.3.1 | 2026-09-29 | Guard `SinglePartDrawing` w kasowaniu i we wstawianiu. v0.3.0 potrafiła fałszywie kasować na rysunkach zespołów. Allowlista: `CastUnitDrawing`, `GADrawing`, `MultiDrawing` blokowane, dopóki nie zostaną zmierzone. |
