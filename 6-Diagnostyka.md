@@ -37,8 +37,7 @@ i porównać **surowe bajty** wyjścia (`diff`), nie przefiltrowane przez iconv.
 Tak sprawdzony refaktor z 2026-09-29: wszystkie tryby identyczne.
 
 Widok w logu dry-runu, kąt cięcia, oś części i kolumna ścian odrzuconych
-filtrem kąta są na branchu roboczym z 2026-09-29 (jeszcze nie w wydaniu).
-Tam też: przełącznik z `"[Mark]"` na rysunku nieaktualnym względem modelu
+filtrem kąta są od v0.3.4. Od tej wersji też przełącznik z `"[Mark]"` na rysunku nieaktualnym względem modelu
 wypisuje komunikat „zaktualizuj go w Tekli” zamiast wywalić się wyjątkiem
 — diagnostyka sama rysunku nie aktualizuje, bo to byłaby zmiana.
 

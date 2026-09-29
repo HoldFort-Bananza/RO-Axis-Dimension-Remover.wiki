@@ -69,7 +69,8 @@ ani `bin/` w repo się nie zmieniają.
 | v0.3.0 | `false` | Reguła v6, wymiar wcięcia produkcyjny, filtr kąta, guard profilu RO |
 | v0.3.1 | `false` | Guard `SinglePartDrawing` w kasowaniu i wstawianiu |
 | v0.3.2 | `false` | Rozciąganie promienia do średnicy, porównanie wymiarów z kierunkiem, diagnostyka nie przeładowuje otwartego rysunku — **błąd: rozciąganie zjadało wymiar całkowitej długości** |
-| v0.3.3 (bieżąca) | `false` | Poprawka rozciągania (całkowita długość zostaje), styl wzorca z innego widoku |
+| v0.3.3 | `false` | Poprawka rozciągania (całkowita długość zostaje), styl wzorca z innego widoku |
+| v0.3.4 (bieżąca) | `false` | Gięte rury pomijane (v0.3.3 kasowała na łukach dobre wymiary), diagnostyka widoku i kąta cięcia, porządki w kodzie bez zmiany reguł, poprawka nakładania się przycisków pod paskiem „nowsza wersja” |
 
 Kolejność wydania: podbić `<Version>` i `MyAppVersion` → build → commit (z
 binarkami) → PR `dev`→`release` → merge (człowiek) → tag `vX.Y.Z` na

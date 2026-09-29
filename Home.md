@@ -29,6 +29,7 @@ Ograniczenia zakresu (guardy) w kodzie:
 | Tylko `SinglePartDrawing` (allowlista — inne typy rysunków blokowane, dopóki nie zostaną zmierzone) | kasowanie i wstawianie | v0.3.1 |
 | Widok musi zawierać część o profilu `RO…` | kasowanie | v0.3.0 |
 | Ściana cięcia o kącie < 10° pomijana (proste zakończenie rury) | wstawianie | v0.3.0 |
+| Gięta rura (łuk poręczy) pomijana — oś z `Part.GetCenterLine`, prosta = wszystkie odcinki osi w jednym kierunku | kasowanie i wstawianie | v0.3.4 |
 
 **Zawsze sprawdź `dryRun` wprost w pliku, na branchu, z którego korzystasz —
 nie ufaj temu opisowi.** Tryb konsolowy (`--diag-*`) ma `dryRun: true` na
@@ -112,17 +113,18 @@ Na rysunku zespołu (balustrada ze śrubami i płytkami) reguła kasowania dała
 
 ## Znane słabe punkty
 
-Stan na v0.3.3. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
+Stan na v0.3.4. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
 „Znane ograniczenia”.
 
-- ⚠️ **Gięte rury (łuki poręczy) — nie klikać „Usuń”.** Reguła kasowania
-  była projektowana dla prostych rur. Na łuku oś „od początku do końca
+- **Gięte rury (łuki poręczy) — do v0.3.3 NIE klikać „Usuń”, od v0.3.4
+  program je pomija.** Reguła kasowania była projektowana dla prostych rur. Na łuku oś „od początku do końca
   części” to cięciwa łuku, więc prawie każdy wymiar wygląda jak wymiar do
   osi: na jednym sprawdzonym rysunku reguła oznaczyła 10 z 15 wymiarów, w
   tym te opisujące gięcie. Skan modelu z 2026-09-29: 13 z 74 rysunków z
-  kandydatami to łuki. Zabezpieczenie (część gięta = pomijana, wykrywane
-  przez `Part.GetCenterLine`) jest gotowe na branchu roboczym, jeszcze
-  nie w wydaniu.
+  kandydatami to łuki. Od v0.3.4 widok z giętą rurą jest pomijany przy
+  kasowaniu, a gięta część przy wstawianiu (komunikat „zawiera giętą
+  rurę”). Reguła dla łuków po prostu nie działa — wymiary na łuku
+  poprawia się ręcznie.
 - **Szara strefa filtra kąta, 8–9°.** Pięć rysunków ma koniec cięty pod
   8,4–8,8°. Filtr (próg 10°) nie wstawi tam wymiaru wcięcia, a „Usuń”
   skasuje wymiary do osi, które to cięcie opisywały. Próg czeka na ocenę
@@ -149,7 +151,7 @@ Stan na v0.3.3. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
 ## Repozytorium
 
 - Kod: [github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover)
-- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.3**
+- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.4**
 - Pełna, szczegółowa baza wiedzy (z numerami rysunków testowych): `AGENTS.md`
   w repozytorium kodu. Wiki jest skrótem bez identyfikatorów rysunków.
 
