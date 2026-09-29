@@ -119,3 +119,10 @@ procedurę, która z tej lekcji wynika.
 (`Dimension.Value` to rzut na kierunek wymiaru, nie odległość euklidesowa).
 Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 [Fakty o API Tekli](5-API-Tekli).
+
+## Wydania po v0.2.4 (skrót — szczegóły w `AGENTS.md` repozytorium kodu)
+
+| Wydanie | Data | Zmiana |
+|---|---|---|
+| v0.3.0 | 2026-09-28 | Reguła v6 (wymóg realnej głębi Z — PUŁAPKA 6), wymiar wcięcia produkcyjny (`InsertMissing`), filtr kąta cięcia 10°, guard: kasowanie tylko w widokach z profilem RO. |
+| v0.3.1 | 2026-09-29 | Guard `SinglePartDrawing` w kasowaniu i we wstawianiu wymiaru wcięcia. v0.3.0 potrafiła fałszywie kasować na rysunkach zespołów (14 fałszywych kandydatów na zespole balustrady ze śrubami i płytkami). Allowlista: inne typy rysunków (`CastUnitDrawing`, `GADrawing`, `MultiDrawing`) są blokowane, dopóki nie zostaną zmierzone. |

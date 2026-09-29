@@ -1,5 +1,12 @@
 # 2. Reguła i algorytm (v4)
 
+> 🛑 **STRONA NIEAKTUALNA (stan na 2026-09-29).** Opisuje regułę v4, która
+> już nie istnieje w kodzie. Aktualnie (v0.3.1): reguła v6 kasuje KAŻDY
+> wymiar dotykający osi z realną głębią Z w wybranym widoku, tylko na
+> rysunkach `SinglePartDrawing` i tylko w widokach z częścią o profilu RO;
+> brakujący wymiar wcięcia wstawia `NotchPilot.InsertMissing`. Pełny,
+> aktualny opis: `AGENTS.md` w repozytorium kodu.
+
 Cała logika jest w jednej metodzie:
 `RoAxisDimensionService.RemoveRedundantAxisDimensions`. Pięć kroków, każdy
 ze stałą, która ma udokumentowane pochodzenie (pomiar, nie wyczucie).
