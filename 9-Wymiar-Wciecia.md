@@ -100,7 +100,10 @@ rysunkach (np. `4,75°`/`44,90°`, `39,14°`/`64,69°`).
   — od tego czasu nikt tego końca nie sprawdzał. Blokada rysunku zdjęta
   świadomie, z wiedzą o tym ryzyku.
 - **Próg 10° to szacunek** — pomiędzy zmierzonymi ~4,8° (pomiń) a ~19,9°
-  (wstaw). Doprecyzować, gdyby trafiło się złącze bliżej granicy.
+  (wstaw). Skan z 2026-09-29 znalazł złącza bliżej granicy: pięć rysunków
+  z końcem 8,4–8,8°. Te końce nie dostają wymiaru wcięcia, a wymiary do osi
+  na nich są kasowane — do oceny przez operatora. Kąt każdej ściany i to,
+  czy filtr ją przepuszcza, pokazuje `--diag-notch-raw`.
 - **Położenie wstawionego wymiaru bywa złe.** Zaobserwowane: długość przy
   krawędzi albo za krawędzią arkusza, linia szerokości na środku rury,
   długość wchodząca w obszar sąsiedniego widoku. Kierunek odsunięcia (`side`)

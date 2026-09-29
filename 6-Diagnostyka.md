@@ -11,10 +11,10 @@ zmienić z linii poleceń), albo tylko czyta.
 |---|---|
 | `--diag-active` | Reguła kasowania (dry-run) na aktywnym rysunku, **wszystkie widoki** |
 | `--diag-mark "[Mark]"` | To samo, ale otwiera rysunek po Mark (`SetActiveDrawing(d, true)` — na ekranie) |
-| `--diag-find-candidates` | Bez argumentu. Skanuje CAŁY model bez otwierania rysunków, loguje rysunki z choć jednym kandydatem do usunięcia. Woła prawdziwą `RemoveAxisDimensions`, więc respektuje oba guardy. Dla trafień liczy też braki wymiaru wcięcia i promienie do rozciągnięcia. **Trwa ponad 10 minut** — uruchamiać w tle z wyjściem do pliku |
-| `--diag-notch-fill-dryrun "[Mark]"` | `NotchPilot.InsertMissing` w dry-run — dokładnie to, co zrobiłby przycisk „Wstaw” |
+| `--diag-find-candidates` | Bez argumentu. Skanuje CAŁY model bez otwierania rysunków, loguje rysunki z choć jednym kandydatem do usunięcia. Woła prawdziwą `RemoveAxisDimensions`, więc respektuje oba guardy. Dla trafień liczy też braki wymiaru wcięcia, promienie do rozciągnięcia i ściany odrzucone filtrem kąta (końce, na których „Wstaw” nic nie doda). **Trwa ponad 10 minut** — uruchamiać w tle z wyjściem do pliku |
+| `--diag-notch-fill-dryrun "[Mark]"` | `NotchPilot.InsertMissing` w dry-run — dokładnie to, co zrobiłby przycisk „Wstaw”, z widokiem (`Origin`), do którego trafiłby każdy wymiar |
 | `--diag-notch-insert-dryrun "[Mark]"` | Starsza metoda: `InsertWidth`/`InsertLength` dla każdego wymiaru do osi. Druga, niezależna weryfikacja tych samych liczb |
-| `--diag-notch-raw "[Mark]"` | Wszystkie ściany cięcia w każdym widoku, obie cięciwy z pełnym `X;Y;Z`, flaga `płaska(Z≈0)`, profil części. Bez filtra płaskości |
+| `--diag-notch-raw "[Mark]"` | Wszystkie ściany cięcia w każdym widoku, obie cięciwy z pełnym `X;Y;Z`, flaga `płaska(Z≈0)`, profil części, oś części (`GetCenterLine` — łuk ma wiele punktów), kąt cięcia każdej ściany i czy filtr kąta ją przepuszcza. Bez filtra płaskości |
 | `--diag-notch` | Geometria bryły części na aktywnym rysunku (ściany, pętle, kandydaci) |
 | `--diag-notch-match "[Mark]"` | Dopasowanie wymiar do osi → najbliższa ściana cięcia |
 | `--diag-dimension-style` | Wszystkie istniejące wymiary na aktywnym rysunku: wartość, `StartPoint`/`EndPoint`, `UpDirection`, `Distance`, `Attributes`. Najlepszy niezależny odczyt „co naprawdę jest na rysunku” po insercie albo kasowaniu |
@@ -35,6 +35,12 @@ wersję sprzed zmian do osobnego katalogu (`dotnet build -c Debug
 -p:Platform=x64 -o <katalog>`), puścić te same tryby na obu dla kilku rysunków
 i porównać **surowe bajty** wyjścia (`diff`), nie przefiltrowane przez iconv.
 Tak sprawdzony refaktor z 2026-09-29: wszystkie tryby identyczne.
+
+Widok w logu dry-runu, kąt cięcia, oś części i kolumna ścian odrzuconych
+filtrem kąta są na branchu roboczym z 2026-09-29 (jeszcze nie w wydaniu).
+Tam też: przełącznik z `"[Mark]"` na rysunku nieaktualnym względem modelu
+wypisuje komunikat „zaktualizuj go w Tekli” zamiast wywalić się wyjątkiem
+— diagnostyka sama rysunku nie aktualizuje, bo to byłaby zmiana.
 
 `--diag-active`/`--diag-mark` idą po WSZYSTKICH widokach (Picker wymaga
 GUI) — inaczej niż przycisk, który działa na jednym widoku.

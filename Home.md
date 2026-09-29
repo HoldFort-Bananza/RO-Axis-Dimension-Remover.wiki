@@ -115,6 +115,19 @@ Na rysunku zespołu (balustrada ze śrubami i płytkami) reguła kasowania dała
 Stan na v0.3.3. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
 „Znane ograniczenia”.
 
+- ⚠️ **Gięte rury (łuki poręczy) — nie klikać „Usuń”.** Reguła kasowania
+  była projektowana dla prostych rur. Na łuku oś „od początku do końca
+  części” to cięciwa łuku, więc prawie każdy wymiar wygląda jak wymiar do
+  osi: na jednym sprawdzonym rysunku reguła oznaczyła 10 z 15 wymiarów, w
+  tym te opisujące gięcie. Skan modelu z 2026-09-29: 16 z 74 rysunków z
+  kandydatami to łuki. Zabezpieczenie (część gięta = pomijana, wykrywane
+  przez `Part.GetCenterLine`) jest gotowe na branchu roboczym, jeszcze
+  nie w wydaniu.
+- **Szara strefa filtra kąta, 8–9°.** Pięć rysunków ma koniec cięty pod
+  8,4–8,8°. Filtr (próg 10°) nie wstawi tam wymiaru wcięcia, a „Usuń”
+  skasuje wymiary do osi, które to cięcie opisywały. Próg czeka na ocenę
+  takiego końca przez operatora.
+
 - **Położenie wstawionych wymiarów bywa złe:** przy krawędzi albo za
   krawędzią arkusza, linia wymiarowa na środku rury, wejście w obszar
   sąsiedniego widoku. Kierunek odsunięcia to heurystyka, a skali i marginesu
