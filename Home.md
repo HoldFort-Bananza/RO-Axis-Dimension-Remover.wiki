@@ -119,7 +119,7 @@ Stan na v0.3.3. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
   była projektowana dla prostych rur. Na łuku oś „od początku do końca
   części” to cięciwa łuku, więc prawie każdy wymiar wygląda jak wymiar do
   osi: na jednym sprawdzonym rysunku reguła oznaczyła 10 z 15 wymiarów, w
-  tym te opisujące gięcie. Skan modelu z 2026-09-29: 16 z 74 rysunków z
+  tym te opisujące gięcie. Skan modelu z 2026-09-29: 13 z 74 rysunków z
   kandydatami to łuki. Zabezpieczenie (część gięta = pomijana, wykrywane
   przez `Part.GetCenterLine`) jest gotowe na branchu roboczym, jeszcze
   nie w wydaniu.
