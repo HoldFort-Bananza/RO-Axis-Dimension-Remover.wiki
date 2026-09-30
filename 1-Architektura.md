@@ -39,7 +39,7 @@ InsertNotchButton_Click
   → NotchPilot.InsertMissing(drawing, Log)
       ├─ drawing nie jest SinglePartDrawing → log, koniec
       └─ dla każdej unikalnej części (po ModelIdentifier):
-           Model.SelectModelObject → GetSolid() → ściany cięcia (≥ 10°)
+           Model.SelectModelObject → GetSolid() → ściany cięcia (≥ 6,5°)
            → cięciwa długości i szerokości → widok, w którym jest płaska
            → brak takiego wymiaru? Insert() + CommitChanges() + ponowny odczyt
               (styl z tego widoku, a gdy pusty — z innego)

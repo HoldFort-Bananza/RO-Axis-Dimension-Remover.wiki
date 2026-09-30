@@ -73,7 +73,7 @@ wyjście.
 | `WSTRZYMANO …: nie znaleziono istniejącego wymiaru jako wzorca stylu` | W widoku nie ma żadnego wymiaru do skopiowania stylu |
 
 Brak jakiegokolwiek wpisu dla części = nic nie brakuje (albo kąt cięcia
-< 10°).
+< 6,5°; do v0.3.4: < 10°).
 
 ## Środowisko testowe
 

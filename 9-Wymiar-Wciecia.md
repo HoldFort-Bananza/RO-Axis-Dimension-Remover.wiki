@@ -19,7 +19,7 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
    normalną nierównoległą do osi belki. Z pętli bierze się tylko zewnętrzną
    (większy rozstaw własnych wierzchołków).
 4. **Filtr kąta:** kąt cięcia = `acos(najkrótsza / najdłuższa cięciwa)`.
-   Ściana poniżej `MinCutAngleDegrees = 10°` jest pomijana w całości —
+   Ściana poniżej `MinCutAngleDegrees = 6,5°` (do v0.3.4: 10°) jest pomijana w całości —
    praktycznie proste zakończenie rury.
 5. **Cięciwy:** dla każdej pary wierzchołków zewnętrznej pętli środek cięciwy
    i jego odległość od centroidu. Pary „przez środek” (najmniejszy offset, z
@@ -99,11 +99,13 @@ rysunkach (np. `4,75°`/`44,90°`, `39,14°`/`64,69°`).
   2026-09-29 znów ją znalazł (Rysunek B z [Historii wersji](3-Historia-Wersji))
   — od tego czasu nikt tego końca nie sprawdzał. Blokada rysunku zdjęta
   świadomie, z wiedzą o tym ryzyku.
-- **Próg 10° to szacunek** — pomiędzy zmierzonymi ~4,8° (pomiń) a ~19,9°
-  (wstaw). Skan z 2026-09-29 znalazł złącza bliżej granicy: pięć rysunków
-  z końcem 8,4–8,8°. Te końce nie dostają wymiaru wcięcia, a wymiary do osi
-  na nich są kasowane — do oceny przez operatora. Kąt każdej ściany i to,
-  czy filtr ją przepuszcza, pokazuje `--diag-notch-raw`.
+- **Próg 6,5° to szacunek** — pomiędzy ~4,8° (operator: płaskie) a 8,4°
+  (najniższy kąt końca ocenionego jako ścięty). Do v0.3.4 próg był 10° i
+  pięć rysunków z końcem 8,4–8,8° traciło przy „Usuń” wymiary do osi bez
+  zamiennika. 2026-09-30 operator ocenił taki koniec na żywo (8,7°): jest
+  ścięty, wymiar do osi pokazywał „pół ścięcia”, pełna długość skosu ma
+  zostać. Kąt każdej ściany i to, czy filtr ją przepuszcza, pokazuje
+  `--diag-notch-raw`.
 - **Położenie wstawionego wymiaru bywa złe.** Zaobserwowane: długość przy
   krawędzi albo za krawędzią arkusza, linia szerokości na środku rury,
   długość wchodząca w obszar sąsiedniego widoku. Kierunek odsunięcia (`side`)

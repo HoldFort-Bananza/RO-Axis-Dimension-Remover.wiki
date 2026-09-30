@@ -28,7 +28,7 @@ Ograniczenia zakresu (guardy) w kodzie:
 |---|---|---|
 | Tylko `SinglePartDrawing` (allowlista — inne typy rysunków blokowane, dopóki nie zostaną zmierzone) | kasowanie i wstawianie | v0.3.1 |
 | Widok musi zawierać część o profilu `RO…` | kasowanie | v0.3.0 |
-| Ściana cięcia o kącie < 10° pomijana (proste zakończenie rury) | wstawianie | v0.3.0 |
+| Ściana cięcia o kącie < 6,5° pomijana (proste zakończenie rury) | wstawianie | v0.3.0 (10°), 6,5° po v0.3.4 (PR #39) |
 | Gięta rura (łuk poręczy) pomijana — oś z `Part.GetCenterLine`, prosta = wszystkie odcinki osi w jednym kierunku | kasowanie i wstawianie | v0.3.4 |
 
 **Zawsze sprawdź `dryRun` wprost w pliku, na branchu, z którego korzystasz —
@@ -125,10 +125,11 @@ Stan na v0.3.4. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
   kasowaniu, a gięta część przy wstawianiu (komunikat „zawiera giętą
   rurę”). Reguła dla łuków po prostu nie działa — wymiary na łuku
   poprawia się ręcznie.
-- **Szara strefa filtra kąta, 8–9°.** Pięć rysunków ma koniec cięty pod
-  8,4–8,8°. Filtr (próg 10°) nie wstawi tam wymiaru wcięcia, a „Usuń”
-  skasuje wymiary do osi, które to cięcie opisywały. Próg czeka na ocenę
-  takiego końca przez operatora.
+- **Szara strefa filtra kąta, 8–9° — rozstrzygnięta 2026-09-30** (po
+  v0.3.4). Operator ocenił koniec 8,7° jako ścięty, próg obniżony z 10° do
+  6,5°. W v0.3.4 i starszych na pięciu rysunkach z końcem 8,4–8,8° „Usuń”
+  kasuje wymiary do osi, a „Wstaw” nic nie dodaje — do czasu następnego
+  wydania dopisać długość skosu ręcznie.
 
 - **Położenie wstawionych wymiarów bywa złe:** przy krawędzi albo za
   krawędzią arkusza, linia wymiarowa na środku rury, wejście w obszar
