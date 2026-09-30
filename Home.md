@@ -127,8 +127,8 @@ Stan na v0.3.4. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
   poprawia się ręcznie.
 - **Krótkie rury: „Usuń” kasuje całkowitą długość — v0.3.5 i starsze.**
   Rura krótsza niż 300 mm traci wymiar całkowitej długości, jeśli stoi on w
-  klikniętym widoku, a „Wstaw” go nie odtwarza. Poprawione po v0.3.5
-  (warunek „w obrębie ścięcia”); do czasu wydania na krótkich rurach
+  klikniętym widoku, a „Wstaw” go nie odtwarza. Poprawione w v0.3.6
+  (warunek „w obrębie ścięcia”); w starszych wersjach na krótkich rurach
   sprawdzić długość po „Usuń”.
 - **Szara strefa filtra kąta, 8–9° — rozstrzygnięta 2026-09-30** (v0.3.5).
   Operator ocenił koniec 8,7° jako ścięty, próg obniżony z 10° do 6,5°.
