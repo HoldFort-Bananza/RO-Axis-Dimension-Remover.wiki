@@ -184,3 +184,4 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.3.4 | 2026-09-29 | Gięte rury (łuki poręczy) pomijane przy kasowaniu i wstawianiu — v0.3.3 kasowała na łukach dobre wymiary. Diagnostyka widoku i kąta cięcia, refaktor bez zmiany reguł, poprawka nakładania się przycisków pod paskiem „nowsza wersja”. |
 | v0.3.5 | 2026-09-30 | Próg kąta cięcia 10° → 6,5°: końce ścięte pod 8–9° dostają wymiar wcięcia (operator ocenił koniec 8,7° jako ścięty). Wcześniej „Usuń” kasował tam wymiary do osi bez zamiennika. |
 | v0.3.6 | 2026-09-30 | **Poprawka błędu kasującego dane**: „Usuń” kasował całkowitą długość rur krótszych niż 300 mm — teraz wymiar do osi musi leżeć w obrębie ścięcia. Rozciąganie promienia łapie też promień idący do osi na drugim końcu rury. |
+| v0.3.7 | 2026-09-30 | Log w oknie programu zostaje przez wszystkie operacje na jednym rysunku i czyści się dopiero przy innym. Reguły bez zmian. |
