@@ -50,10 +50,13 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
     średnica zamiast promienia. Prośba operatora: promień przy skosie ma
     sięgać przez całą rurę. Nowy wymiar dostaje styl, kierunek i odsunięcie
     starego; stary jest kasowany dopiero po udanym wstawieniu. Wymiar musi
-    też mierzyć **w poprzek** rury (`UpDirection` wzdłuż osi), a jego koniec
-    na osi leżeć wzdłuż osi w obrębie cięcia. Bez tych dwóch warunków (błąd
-    v0.3.2) łapał się wymiar całkowitej długości rury — od punktu
-    referencyjnego na osi do czubka cięcia — i zostałby zamieniony na 42 mm.
+    też mierzyć **w poprzek** rury (`UpDirection` wzdłuż osi). Bez tego
+    warunku (błąd v0.3.2) łapał się wymiar całkowitej długości rury — od
+    punktu referencyjnego na osi do czubka cięcia — i zostałby zamieniony na
+    42 mm. W v0.3.3–v0.3.5 był też drugi warunek: koniec na osi w obrębie
+    cięcia. Od v0.3.6 zdjęty — odrzucał promień idący od czubka do osi na
+    DRUGIM końcu krótkiej rury, a wymiar w poprzek od czubka do osi zawsze
+    pokazuje promień, niezależnie od miejsca na osi.
     Sprawdzone na trzech rysunkach (podwójny skos, cięcie 19,9°, rura z
     końcami 45° i 19,9°, na której długość całkowita musiała przetrwać).
 

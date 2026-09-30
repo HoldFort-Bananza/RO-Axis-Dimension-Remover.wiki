@@ -50,6 +50,17 @@ końcami, jest pomijany. Dwuznaczność oś/powierzchnia dotyczy tylko krótkieg
 lokalnego wymiaru przy złączu — nie całkowitej długości profilu (której punkt
 startowy leży na osi z definicji).
 
+## Krok 2a — w obrębie ścięcia (od v0.3.6)
+
+Kandydat zostaje tylko wtedy, gdy **oba** jego końce leżą wzdłuż osi rury w
+obrębie jednej ściany cięcia (rzut zewnętrznej pętli ściany na oś, w układzie
+widoku, tolerancja `AxisToleranceMm`). Sam filtr 300 mm nie chronił krótkich
+rur: całkowita długość rury 105 mm (jeden koniec w głębi, drugi w płaszczyźnie
+widoku) spełniała `TouchesAxis` i była kasowana, a „Wstaw” jej nie odtwarza.
+Skan wszystkich rysunków z kandydatami: 230 → 224 kasowań, wypadły wyłącznie
+wymiary sięgające poza ścięcie (cztery z nich zaczynają się w punkcie
+referencyjnym na osi — całkowite długości), żaden artefakt skosu.
+
 ## Krok 3 — kasowanie
 
 Każdy pozostały kandydat: `Delete()` (albo tylko log w dry-run), na końcu

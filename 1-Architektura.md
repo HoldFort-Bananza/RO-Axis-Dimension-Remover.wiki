@@ -26,7 +26,7 @@ RunButton_Click
   → RoAxisDimensionService.RemoveAxisDimensions(drawing, view, Log, dryRun: false)
       ├─ drawing nie jest SinglePartDrawing → log, koniec
       ├─ widok bez części RO → log, koniec
-      └─ dla każdego StraightDimension: TouchesAxis && długość ≤ 300 mm → Delete()
+      └─ dla każdego StraightDimension: TouchesAxis && długość ≤ 300 mm && w obrębie ścięcia → Delete()
      → drawing.CommitChanges()
   → TeklaWindowFocus.BringToFront (tylko gdy !dryRun)
 ```

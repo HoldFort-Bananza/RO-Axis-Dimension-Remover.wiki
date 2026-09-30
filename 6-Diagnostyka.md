@@ -55,6 +55,7 @@ wyjście.
 | `Rysunek typu AssemblyDrawing - narzędzie działa tylko na rysunkach pojedynczej części…` | Guard typu rysunku. Nic nie sprawdzono dalej |
 | `Ten widok nie zawiera części o profilu RO…` | Guard profilu. `TouchesAxis` się nie odpalił |
 | `[diag] wymiar dotyka osi, ale ma N mm własnej długości (>300 mm)…` | Filtr długości własnej — normalne dla wymiaru całkowitej długości |
+| `[diag] wymiar dotyka osi (X mm), ale nie leży w obrębie ścięcia…` | Warunek „w obrębie ścięcia” (od v0.3.6) — typowo całkowita długość krótkiej rury |
 | `Znaleziono wymiar do osi (X mm).  DimensionSet=…` | Kandydat w dry-run. Na żywo słowo zmienia się na `Kasuję` |
 | `Brak wymiarów do osi w tym widoku - nic do usunięcia.` | Widok bez kandydatów |
 | `Gotowe. Widoków: N, znalezionych kandydatów do usunięcia: M.` | Podsumowanie (tryb konsolowy) |
@@ -83,7 +84,10 @@ zamknięciu. Dla testów to wygodne (nic się nie utrwala), ale nie mylić z
 błędem programu.
 
 Model ma ~2300 rysunków, więc `--diag-find-candidates` trwa **ponad 10
-minut**. Nie uruchamiać go jako jednego polecenia z limitem czasu (np. w
+minut** (2026-09-30: ponad godzinę — Tekla urosła do 6 GB). Do porównania
+reguł przed/po wystarczy `--diag-find-candidates <plik>` z listą Mark (po
+jednym w linii): skanuje tylko te rysunki i loguje każdy wymiar — 61
+rysunków w 4,5 minuty. Nie uruchamiać go jako jednego polecenia z limitem czasu (np. w
 narzędziu agenta) — w tle, z wyjściem do pliku, i czytać plik po skończeniu.
 Wynik z 2026-09-29: 74 rysunki z kandydatami do usunięcia, na 22 z nich
 promień do rozciągnięcia.
