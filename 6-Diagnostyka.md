@@ -20,7 +20,7 @@ zmienić z linii poleceń), albo tylko czyta.
 | `--diag-dimension-style` | Wszystkie istniejące wymiary na aktywnym rysunku: wartość, `StartPoint`/`EndPoint`, `UpDirection`, `Distance`, `Attributes`. Najlepszy niezależny odczyt „co naprawdę jest na rysunku” po insercie albo kasowaniu |
 | `--diag-view-objects "[Mark]"` | Typy wszystkich obiektów w każdym widoku |
 | `--diag-connection "[Mark]"` | Typ i strony `Connection` w każdym widoku |
-| `--diag-view-bounds "[Mark]"` | Rozmiar arkusza/widoku, bounding box, długości wektorów układu (research „czy wymiar wychodzi poza arkusz” — porzucony) |
+| `--diag-view-bounds "[Mark]"` | Rozmiar arkusza/widoku, bounding box, długości wektorów układu, skala, bryła części przeliczona na arkusz, wymiary z `Up`/`Distance` (2026-10-01: dowód, że lokalne +Y widoku = +Y arkusza; pierwotnie research „czy wymiar wychodzi poza arkusz” — porzucony) |
 
 Log leci na `stdout` (`> plik.txt 2>&1`). Uwaga: przy przekierowaniu polskie
 znaki mogą wyjść jako `?`/krzaczki — to kodowanie konsoli (cp1250), nie błąd
