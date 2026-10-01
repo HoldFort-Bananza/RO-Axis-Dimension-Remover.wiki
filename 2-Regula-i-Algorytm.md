@@ -3,6 +3,9 @@
 Cała logika w `RoAxisDimensionService.RemoveAxisDimensions`. Działa na
 **jednym widoku** wskazanym przez operatora i kasuje **każdy** wymiar
 spełniający regułę — bez grupowania i bez wyboru „który zostaje”.
+Shift + klik (od 2026-10-01) woła tę samą metodę po kolei na każdym widoku
+rysunku — reguła i guardy są te same, zmienia się tylko to, kto wybiera
+widoki. Ctrl+Z cofa wtedy widok po widoku.
 
 Dlaczego wszystkie: w miejsce wymiaru do osi wchodzi osobny
 [wymiar wcięcia](9-Wymiar-Wciecia). Skoro znikają wszystkie, nie ma decyzji

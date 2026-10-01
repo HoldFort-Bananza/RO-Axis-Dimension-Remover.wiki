@@ -21,6 +21,8 @@ konsolowym dla automatyzacji.
 ```
 RunButton_Click
   → DrawingHandler.GetConnectionStatus(); GetActiveDrawing()
+  → Shift wciśnięty? → RemoveAxisDimensions po kolei na każdym widoku arkusza
+      (DiagRunner.SheetViews), bez Pickera; każdy widok osobny CommitChanges
   → Picker.PickPoint (klik w widok w Tekli)
       Esc w Tekli → PickerInterruptedException → PickViewFromList (lista w oknie)
   → RoAxisDimensionService.RemoveAxisDimensions(drawing, view, Log, dryRun: false)
