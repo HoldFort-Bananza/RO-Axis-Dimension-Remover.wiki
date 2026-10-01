@@ -80,6 +80,7 @@ każdym razem, także dla TWORZENIA wymiarów.
 | [7. Budowanie i wydawanie](7-Budowanie-i-Wydawanie) | Kompilacja, instalator, release, gałęzie |
 | [8. Brama bezpieczeństwa](8-Brama-Bezpieczenstwa) | Proces zatwierdzania zmiany reguły |
 | [9. Wymiar wcięcia](9-Wymiar-Wciecia) | Algorytm wstawiania: ściana cięcia, cięciwy, wybór widoku |
+| [10. Dziennik 2026-09](10-Dziennik-2026-09) | Dziennik sesji 23–29.09: skąd wzięły się reguły, guardy i progi (przeniesiony z `AGENTS.md`) |
 
 ---
 
@@ -160,6 +161,8 @@ Stan na v0.3.4. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
 - Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.4**
 - Pełna, szczegółowa baza wiedzy (z numerami rysunków testowych): `AGENTS.md`
   w repozytorium kodu. Wiki jest skrótem bez identyfikatorów rysunków.
+- Dziennik sesji 23–29.09 (numeracja rysunków, pełny przebieg prac):
+  [Dziennik 2026-09](10-Dziennik-2026-09).
 
 > Wiki jest osobnym repozytorium git. Aktualizuje się ją **od razu po**
 > commicie w kodzie. Patrz [Budowanie i wydawanie](7-Budowanie-i-Wydawanie).

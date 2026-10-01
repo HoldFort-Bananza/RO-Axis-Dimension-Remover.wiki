@@ -11,6 +11,7 @@
 7. [Budowanie i wydawanie](7-Budowanie-i-Wydawanie)
 8. [Brama bezpieczenstwa](8-Brama-Bezpieczenstwa)
 9. [Wymiar wciecia](9-Wymiar-Wciecia)
+10. [Dziennik 2026-09 (23-29.09)](10-Dziennik-2026-09)
 
 ---
 [Repozytorium](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover)
