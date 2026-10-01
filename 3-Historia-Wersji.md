@@ -185,3 +185,6 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.3.5 | 2026-09-30 | Próg kąta cięcia 10° → 6,5°: końce ścięte pod 8–9° dostają wymiar wcięcia (operator ocenił koniec 8,7° jako ścięty). Wcześniej „Usuń” kasował tam wymiary do osi bez zamiennika. |
 | v0.3.6 | 2026-09-30 | **Poprawka błędu kasującego dane**: „Usuń” kasował całkowitą długość rur krótszych niż 300 mm — teraz wymiar do osi musi leżeć w obrębie ścięcia. Rozciąganie promienia łapie też promień idący do osi na drugim końcu rury. |
 | v0.3.7 | 2026-09-30 | Log w oknie programu zostaje przez wszystkie operacje na jednym rysunku i czyści się dopiero przy innym. Reguły bez zmian. |
+| v0.3.8 | 2026-10-01 | Szerokość wcięcia odsuwana od środka rury w stronę swojego końca — dwie szerokości nie lądują już jedna na drugiej. |
+| v0.3.9 | 2026-10-01 | Shift + klik na „Usuń” czyści wymiary do osi we wszystkich widokach rysunku. Reguły bez zmian. |
+| v0.3.10 | 2026-10-01 | Długość wcięcia odsuwana od sąsiedniego widoku — w dolnym z dwóch widoków nie wchodzi już w ramkę górnego. |

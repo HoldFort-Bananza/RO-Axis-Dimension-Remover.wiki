@@ -43,7 +43,7 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
    osi, zwrócone od środka rury w stronę opisywanego końca — wcześniej obie
    szerokości (po jednej na koniec) miały ten sam zwrot i Tekla stawiała je
    jedna na drugiej za dalekim końcem.
-   Długość (od 2026-10-01, PR #62, niewydane): `Up` prostopadle do osi,
+   Długość (od v0.3.10, PR #62): `Up` prostopadle do osi,
    odwrócone, gdy inny widok arkusza (`View.Origin`) leży tylko po tej
    stronie — wcześniej w dolnym z dwóch widoków jeden nad drugim długość
    wchodziła w ramkę górnego (5 rysunków). Zmierzone `--diag-view-bounds`:
