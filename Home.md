@@ -10,7 +10,7 @@ pojedynczej części z profilem RO (rura okrągła). Dwa przyciski:
    długość i szerokość cięcia (cut fitting) policzone z geometrii bryły, żeby
    rysunek nie tracił informacji po skasowaniu wymiaru do osi.
 
-Stan na **2026-09-29, wydanie v0.3.3**.
+Stan na **2026-10-02, wydanie v0.3.13** (zmiany od v0.3.3 — [Historia wersji](3-Historia-Wersji)).
 
 ---
 
@@ -158,7 +158,7 @@ Stan na v0.3.4. Szczegóły w [Wymiar wcięcia](9-Wymiar-Wciecia), sekcja
 ## Repozytorium
 
 - Kod: [github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover)
-- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.4**
+- Instalator: [Releases](https://github.com/HoldFort-Bananza/RO-Axis-Dimension-Remover/releases) — aktualnie **v0.3.13**
 - Pełna, szczegółowa baza wiedzy (z numerami rysunków testowych): `AGENTS.md`
   w repozytorium kodu. Wiki jest skrótem bez identyfikatorów rysunków.
 - Dziennik sesji 23–29.09 (numeracja rysunków, pełny przebieg prac):

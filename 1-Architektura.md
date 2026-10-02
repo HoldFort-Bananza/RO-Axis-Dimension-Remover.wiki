@@ -44,7 +44,7 @@ InsertNotchButton_Click
            Model.SelectModelObject → GetSolid() → ściany cięcia (≥ 6,5°)
            → cięciwa długości i szerokości → widok, w którym jest płaska
            → brak takiego wymiaru? Insert() + CommitChanges() + ponowny odczyt
-              (styl z tego widoku, a gdy pusty — z innego)
+              (styl z pliku #HFT_Dim_W_Standard od v0.3.13)
            → dla cięciwy długości: promień od czubka do osi → średnica
               (Insert() nowego, dopiero potem Delete() starego)
 ```

@@ -190,3 +190,4 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.3.10 | 2026-10-01 | Długość wcięcia odsuwana od sąsiedniego widoku — w dolnym z dwóch widoków nie wchodzi już w ramkę górnego. |
 | v0.3.11 | 2026-10-02 | Wstawione wymiary wcięcia stoją na rzędach wymiarów Tekli (zajęty rząd → następny) i są przypięte (rozmieszczenie stałe), więc Tekla już ich nie przestawia — koniec wymiarów pod ramką i na rurze. Diagnostyka pokazuje rozmieszczenie wymiarów. |
 | v0.3.12 | 2026-10-02 | Rozciągnięta średnica (dawny promień) zostaje dokładnie w miejscu promienia i jest przypięta — Tekla jej już nie przestawia. |
+| v0.3.13 | 2026-10-02 | Wstawiane wymiary (wcięcie i średnica) mają firmowy styl z pliku atrybutów `#HFT_Dim_W_Standard` — Arial Narrow 2,5 mm zamiast Arial 3,5 mm. |

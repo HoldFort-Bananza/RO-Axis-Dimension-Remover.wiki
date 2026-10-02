@@ -71,7 +71,7 @@ wyjście.
 | `…zwróciły true, ale ponowny odczyt widoku NIE znalazł…` | Fałszywy sukces Tekli. Nic się nie utrwaliło |
 | `WSTRZYMANO …: ta cięciwa wychodzi płasko w więcej niż jednym widoku` | Niejednoznaczne — program nie zgaduje |
 | `WSTRZYMANO …: nie znam kierunku osi belki` | Część nie jest `TSM.Beam` — bez osi nie da się policzyć kierunku |
-| `WSTRZYMANO …: nie znaleziono istniejącego wymiaru jako wzorca stylu` | W widoku nie ma żadnego wymiaru do skopiowania stylu |
+| `WSTRZYMANO …: nie znaleziono istniejącego wymiaru jako wzorca stylu` | Ani w tym, ani w innym widoku nie ma żadnego wymiaru (styl od v0.3.13 z pliku, warunek został) |
 
 Brak jakiegokolwiek wpisu dla części = nic nie brakuje (albo kąt cięcia
 < 6,5°; do v0.3.4: < 10°).
