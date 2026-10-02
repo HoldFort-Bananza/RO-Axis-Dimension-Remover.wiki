@@ -89,6 +89,19 @@ startowy.
 - **Tekla zapisuje końce wymiaru we własnej kolejności** i od swojego
   `StartPoint` liczy `Distance`. Odległość trzeba więc liczyć od wymiaru
   odczytanego po wstawieniu, nie od punktu podanego w konstruktorze.
+- **Styl odczytany z istniejącego wymiaru nie przenosi się na nowy**
+  (zmierzone 2026-10-02 na `[35270]`, odczyt z osobnego procesu). Wzorzec
+  `Arial Narrow 2,50`, min. odstęp 5 → wstawiony `Arial 3,50`, min. 8 —
+  zarówno z atrybutami wzorca w konstruktorze, jak i z czcionką ustawioną
+  potem przez `Modify()` zestawu (też nowym obiektem `FontAttributes`,
+  osobnym `Modify()`, także z nazwą `Arial`; `Fixed` w tym samym
+  `Modify()` się przyjmuje). Działa styl z pliku atrybutów:
+  `new StraightDimensionSet.StraightDimensionSetAttributes("#HFT_Dim_W_Standard")`
+  — wynik `Arial Narrow 2,50`, min. 5, jak wymiary Tekli. Ten plik w
+  `attributes` modelu wskazują firmowe `W_View_Dim_*` (rysunki pojedynczej
+  części); `A_View_Dim_*` (zespoły) mają `#HFT_Dim_Standard` 3,50, a Tekli
+  `standard.dim` to Arial 3,50. Od PR #76 oba wstawienia (wymiar wcięcia,
+  rozciągnięta średnica) biorą styl z tego pliku.
 
 ### Łańcuch wymiarów nie zawsze kasuje się kaskadowo
 
