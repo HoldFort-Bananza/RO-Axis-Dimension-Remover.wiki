@@ -189,3 +189,4 @@ Trzeba porównywać wyświetlaną wartość, nie geometrię. Patrz
 | v0.3.9 | 2026-10-01 | Shift + klik na „Usuń” czyści wymiary do osi we wszystkich widokach rysunku. Reguły bez zmian. |
 | v0.3.10 | 2026-10-01 | Długość wcięcia odsuwana od sąsiedniego widoku — w dolnym z dwóch widoków nie wchodzi już w ramkę górnego. |
 | v0.3.11 | 2026-10-02 | Wstawione wymiary wcięcia stoją na rzędach wymiarów Tekli (zajęty rząd → następny) i są przypięte (rozmieszczenie stałe), więc Tekla już ich nie przestawia — koniec wymiarów pod ramką i na rurze. Diagnostyka pokazuje rozmieszczenie wymiarów. |
+| v0.3.12 | 2026-10-02 | Rozciągnięta średnica (dawny promień) zostaje dokładnie w miejscu promienia i jest przypięta — Tekla jej już nie przestawia. |
