@@ -55,6 +55,9 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
    zakresem; zajęta — rząd dalej (10 mm na papierze × skala widoku); brak
    linii w tę stronę — 10 mm na papierze od własnego końca. Wcześniej
    `Distance` było kopiowane z przypadkowego wymiaru-wzorca.
+   Rozciągnięta średnica (od PR #73) staje na linii starego promienia
+   (`StartPoint·Up + Distance` promienia) i też jest przypinana `Fixed` —
+   wcześniej Tekla przestawiała ją jak każdy wymiar `Free`.
 10. **Insert:** `Insert()` + `CommitChanges()`, potem **ponowny odczyt widoku**;
     sukces logowany dopiero, gdy wymiar faktycznie tam jest. „Już jest”
     porównuje końce **i kierunek pomiaru** (`UpDirection`) — patrz niżej.
