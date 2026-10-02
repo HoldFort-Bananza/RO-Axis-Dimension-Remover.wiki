@@ -71,6 +71,25 @@ Zmiana punktów = nowy `Insert()` + `Delete()` starego. **Odczyt w tym samym
 procesie nie jest dowodem** — nową operację zapisu weryfikować osobnym
 procesem (`--diag-dimension-style`).
 
+### `Placing=Free` — Tekla sama przestawia wstawiony wymiar
+
+Zmierzone 2026-10-02 (odczyt z osobnego procesu): wymiar wstawiony z
+rozmieszczeniem swobodnym (`DimensionSetBaseAttributes.Placing.Placing =
+Placings.Free`, tak mają też wszystkie wymiary Tekli na rysunkach) Tekla
+przesuwa po wstawieniu — na siatkę co 5 mm papieru i z dala od kolizji
+(kazane 200 mm od osi → 150 i 250). `Distance` przy `Free` to tylko punkt
+startowy.
+
+- `Placings.Fixed` w atrybutach przekazanych do konstruktora
+  `StraightDimension` **jest ignorowane** — po wstawieniu dalej `Free`.
+- Działa: po `Insert()` ustawić na zestawie (`GetDimensionSet()` jako
+  `StraightDimensionSet`) `Attributes.Placing.Placing = Fixed` i
+  `Distance`, potem `Modify()` + `CommitChanges()`.
+- `StraightDimension.Distance` jest tylko do odczytu; `StraightDimensionSet.Distance` da się ustawić.
+- **Tekla zapisuje końce wymiaru we własnej kolejności** i od swojego
+  `StartPoint` liczy `Distance`. Odległość trzeba więc liczyć od wymiaru
+  odczytanego po wstawieniu, nie od punktu podanego w konstruktorze.
+
 ### Łańcuch wymiarów nie zawsze kasuje się kaskadowo
 
 Na innym rysunku skasowanie jednego elementu `StraightDimensionSet` zabrało

@@ -49,6 +49,12 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
    wchodziła w ramkę górnego (5 rysunków). Zmierzone `--diag-view-bounds`:
    lokalne +Y widoku = +Y arkusza. Dry-run 61 rysunków: 34 z 56 długości
    odwrócone, zero innych różnic.
+   **Odstęp (od PR #68, 2026-10-02):** wymiary Tekli z tym samym `Up` stoją
+   w widoku na wspólnych liniach (`StartPoint·Up + Distance`). Nowy wymiar
+   idzie na najbliższą linię za własnymi końcami, na której nic nie zachodzi
+   zakresem; zajęta — rząd dalej (10 mm na papierze × skala widoku); brak
+   linii w tę stronę — 10 mm na papierze od własnego końca. Wcześniej
+   `Distance` było kopiowane z przypadkowego wymiaru-wzorca.
 10. **Insert:** `Insert()` + `CommitChanges()`, potem **ponowny odczyt widoku**;
     sukces logowany dopiero, gdy wymiar faktycznie tam jest. „Już jest”
     porównuje końce **i kierunek pomiaru** (`UpDirection`) — patrz niżej.
@@ -118,12 +124,15 @@ rysunkach (np. `4,75°`/`44,90°`, `39,14°`/`64,69°`).
   ścięty, wymiar do osi pokazywał „pół ścięcia”, pełna długość skosu ma
   zostać. Kąt każdej ściany i to, czy filtr ją przepuszcza, pokazuje
   `--diag-notch-raw`.
-- **Położenie wstawionego wymiaru bywa złe.** Zaobserwowane: długość przy
+- **Położenie wstawionego wymiaru bywało złe.** Zaobserwowane: długość przy
   krawędzi albo za krawędzią arkusza, linia szerokości na środku rury,
-  długość wchodząca w obszar sąsiedniego widoku. Kierunek odsunięcia (`side`)
-  to heurystyka, a skali widoku i marginesu szablonu `.lay` nie da się
-  odczytać z API — poprawka ręczna w Tekli. Operator za każdym razem ocenił
-  to jako „do przyjęcia”. Wykrywanie wyjścia za arkusz zbadane i porzucone.
+  długość wchodząca w obszar sąsiedniego widoku. Część przyczyny: wymiar
+  wstawiony z `Placing=Free` Tekla sama przestawia (siatka co 5 mm papieru,
+  omijanie kolizji). Od PR #68 nowe wymiary stoją na rzędach Tekli i są
+  przypięte `Fixed` (patrz [API Tekli](5-API-Tekli)). Kierunek odsunięcia
+  (`side`) dalej jest heurystyką, a marginesu szablonu `.lay` nie da się
+  odczytać z API — w ciasnych miejscach poprawka ręczna w Tekli.
+  Wykrywanie wyjścia za arkusz zbadane i porzucone.
 - **Pusty widok po „Usuń”.** Widok, w którym były tylko wymiary do osi (na
   rurze z końcami 45° i 19,9° dolny widok miał tylko `21` i `8`, oba z
   głębią Z, więc słusznie kasowane), po „Usuń” zostaje bez żadnego wymiaru.
