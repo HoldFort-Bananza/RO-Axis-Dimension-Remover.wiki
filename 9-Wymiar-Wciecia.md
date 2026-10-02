@@ -35,9 +35,10 @@ skos ~37° i ~64°, rura z końcami 45° i 19,9°).
 8. **Kierunek pomiaru:** z **osi belki** (`TSM.Beam.StartPoint/EndPoint`,
    przeliczonej do widoku). Długość = rzut cięciwy na kierunek równoległy do
    osi, szerokość = na prostopadły. Wymiar nigdy nie idzie po skosie.
-9. **Styl:** kopiowany z istniejącego `StraightDimension` w tym samym widoku,
-   a gdy widok jest pusty (np. po skasowaniu wszystkich wymiarów do osi) —
-   z innego widoku tego rysunku (od v0.3.3).
+9. **Styl:** od v0.3.13 z pliku atrybutów `#HFT_Dim_W_Standard` (Arial
+   Narrow 2,5 mm) — styl odczytany z istniejącego wymiaru Tekla ignoruje
+   ([API Tekli](5-API-Tekli)). Nadal musi istnieć jakiś `StraightDimension`
+   w tym widoku, a gdy widok jest pusty — w innym widoku (od v0.3.3).
    Kierunek odsunięcia linii wymiarowej (`side`) = `UpDirection` wzorca obrócone
    o 90° — heurystyka, nie pomiar. Szerokość (od 2026-10-01): `Up` wzdłuż
    osi, zwrócone od środka rury w stronę opisywanego końca — wcześniej obie
