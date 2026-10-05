@@ -1,12 +1,13 @@
 # RO Axis Dimension Remover
 
 Aplikacja (.exe) dla **Tekla Structures 2025**, działa na rysunkach
-pojedynczej części z profilem RO (rura okrągła). Dwa przyciski:
+pojedynczej części z profilem RO (rura okrągła). Od 2026-10-05 (PR #80) jeden
+przycisk **„Posprzątaj wymiary”** robi po kolei na całym rysunku:
 
-1. **„Usuń wymiary do osi na wybranym widoku”** — kasuje wymiary proste,
+1. **Usuwa wymiary do osi** — kasuje wymiary proste,
    których koniec siedzi na teoretycznej osi rury przy skośnym cięciu
-   (artefakt Tekli), w jednym widoku wskazanym przez operatora.
-2. **„Wstaw wymiar wcięcia dla złączy na wybranym rysunku”** — dorysowuje
+   (artefakt Tekli), na każdym widoku (dawniej jeden widok albo Shift + klik).
+2. **Wstawia wymiar wcięcia** — dorysowuje
    długość i szerokość cięcia (cut fitting) policzone z geometrii bryły, żeby
    rysunek nie tracił informacji po skasowaniu wymiaru do osi.
 
